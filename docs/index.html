@@ -3525,7 +3525,8 @@ function spyWeeksHtml(d, liveIdx) {
   return '<h3 style="font-size:14px;margin:16px 0 4px">Last ' + keys.length + ' weeks &mdash; did each weekday hit its own PDH or PDL?</h3>' +
     '<div style="color:#6b7280;margin-bottom:8px">Each weekday is tested against the previous day (<strong>PD</strong>)\'s high (PDH) and low (PDL). <strong>HIT</strong> = that day traded to or through the line. <span style="color:#e5484d;font-weight:700">NOT HIT</span> = an inside day, the 5% case.</div>' +
     '<div style="font-size:13px;margin:0 0 8px;color:' + (allNone.length ? '#b45309' : '#0a9e5c') + '"><strong>' + allTouched + ' of ' + allDone + '</strong> completed days across these ' + keys.length + ' weeks hit their PDH or PDL' + (allNone.length ? ' &middot; inside days: ' + allNone.join(', ') : '') + '</div>' +
-    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:14px;align-items:start">' + grid + '</div>';
+    // 2 x 2: at most two weeks per row (one per row on narrow screens)
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(460px,calc((100% - 14px) / 2)),1fr));gap:14px;align-items:start">' + grid + '</div>';
 }
 
 function renderSpyLevels() {
