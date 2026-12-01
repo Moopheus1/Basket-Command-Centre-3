@@ -1,7 +1,7 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-01T08:33:40.520Z",
- "logged_rows": 418,
+ "updated": "2026-12-01T08:40:14.404Z",
+ "logged_rows": 419,
  "logged_days": 46,
  "scored_signals": 99,
  "success_test": "TAKE hit rate >= random + 10 points AND TAKE average return > random (random scored with the same 2.0x target), on >= 20 scored TAKEs",
@@ -9,14 +9,14 @@
  "random_baseline": {
   "n": 3000,
   "hit_rate": 0.423,
-  "avg_return": -0.1034,
+  "avg_return": -0.1033,
   "median_dip": -0.1879,
   "bad_case_dip": -0.3237
  },
  "random_baseline_2x": {
   "n": 3000,
   "hit_rate": 0.332,
-  "avg_return": -0.1165,
+  "avg_return": -0.1164,
   "median_dip": -0.2079,
   "bad_case_dip": -0.329
  },
@@ -45,7 +45,7 @@
   "2+ panels": {
    "n": 6,
    "hit_rate": 0.5,
-   "avg_return": -0.002,
+   "avg_return": -0.0021,
    "median_dip": -0.1353,
    "bad_case_dip": -0.1718
   }
@@ -61,7 +61,7 @@
   "IGNORE": {
    "n": 5,
    "hit_rate": 0.6,
-   "avg_return": -0.0001,
+   "avg_return": -0.0002,
    "median_dip": -0.0515,
    "bad_case_dip": -0.1718
   },
@@ -98,7 +98,7 @@
   "Bull Flag": {
    "n": 8,
    "hit_rate": 0.375,
-   "avg_return": -0.0514,
+   "avg_return": -0.0515,
    "median_dip": -0.1353,
    "bad_case_dip": -0.2112
   },
@@ -121,7 +121,7 @@
   "QQQ below 50d": {
    "n": 36,
    "hit_rate": 0.417,
-   "avg_return": -0.0618,
+   "avg_return": -0.0617,
    "median_dip": -0.1353,
    "bad_case_dip": -0.2297
   }
@@ -137,7 +137,7 @@
   "breadth <= 50%": {
    "n": 57,
    "hit_rate": 0.421,
-   "avg_return": -0.079,
+   "avg_return": -0.0789,
    "median_dip": -0.1576,
    "bad_case_dip": -0.3088
   }
