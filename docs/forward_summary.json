@@ -1,31 +1,31 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-01T21:13:24.016Z",
- "logged_rows": 419,
- "logged_days": 46,
- "scored_signals": 99,
+ "updated": "2026-12-01T21:23:33.995Z",
+ "logged_rows": 425,
+ "logged_days": 47,
+ "scored_signals": 104,
  "success_test": "TAKE hit rate >= random + 10 points AND TAKE average return > random (random scored with the same 2.0x target), on >= 20 scored TAKEs",
  "verdict": "NOT ENOUGH DATA YET — need 20+ scored TAKE signals",
  "random_baseline": {
-  "n": 3000,
-  "hit_rate": 0.423,
-  "avg_return": -0.1033,
-  "median_dip": -0.1879,
-  "bad_case_dip": -0.3237
+  "n": 3120,
+  "hit_rate": 0.424,
+  "avg_return": -0.0999,
+  "median_dip": -0.1876,
+  "bad_case_dip": -0.3219
  },
  "random_baseline_2x": {
-  "n": 3000,
+  "n": 3120,
   "hit_rate": 0.332,
-  "avg_return": -0.1164,
-  "median_dip": -0.2079,
-  "bad_case_dip": -0.329
+  "avg_return": -0.1126,
+  "median_dip": -0.2073,
+  "bad_case_dip": -0.3274
  },
  "all_signals": {
-  "n": 99,
-  "hit_rate": 0.535,
-  "avg_return": -0.0545,
-  "median_dip": -0.0927,
-  "bad_case_dip": -0.2632
+  "n": 104,
+  "hit_rate": 0.548,
+  "avg_return": -0.0516,
+  "median_dip": -0.088,
+  "bad_case_dip": -0.2297
  },
  "take": {
   "n": 5,
@@ -36,11 +36,11 @@
  },
  "by_n_panels": {
   "1 panel": {
-   "n": 93,
-   "hit_rate": 0.538,
-   "avg_return": -0.0579,
-   "median_dip": -0.0907,
-   "bad_case_dip": -0.2658
+   "n": 98,
+   "hit_rate": 0.551,
+   "avg_return": -0.0546,
+   "median_dip": -0.0773,
+   "bad_case_dip": -0.2632
   },
   "2+ panels": {
    "n": 6,
@@ -52,11 +52,11 @@
  },
  "by_size": {
   "FULL": {
-   "n": 87,
-   "hit_rate": 0.529,
-   "avg_return": -0.0587,
-   "median_dip": -0.0927,
-   "bad_case_dip": -0.2632
+   "n": 92,
+   "hit_rate": 0.543,
+   "avg_return": -0.0552,
+   "median_dip": -0.088,
+   "bad_case_dip": -0.2297
   },
   "IGNORE": {
    "n": 5,
@@ -75,24 +75,24 @@
  },
  "by_panel": {
   "Weekly Pick": {
-   "n": 35,
-   "hit_rate": 0.486,
-   "avg_return": -0.0847,
-   "median_dip": -0.1917,
-   "bad_case_dip": -0.3393
+   "n": 36,
+   "hit_rate": 0.5,
+   "avg_return": -0.0815,
+   "median_dip": -0.1718,
+   "bad_case_dip": -0.3153
   },
   "Golden Cross": {
-   "n": 36,
-   "hit_rate": 0.639,
-   "avg_return": -0.0239,
-   "median_dip": -0.0235,
+   "n": 37,
+   "hit_rate": 0.622,
+   "avg_return": -0.0261,
+   "median_dip": -0.0517,
    "bad_case_dip": -0.1495
   },
   "RS Leader": {
-   "n": 16,
-   "hit_rate": 0.5,
-   "avg_return": -0.0308,
-   "median_dip": -0.1279,
+   "n": 19,
+   "hit_rate": 0.579,
+   "avg_return": -0.0203,
+   "median_dip": -0.1156,
    "bad_case_dip": -0.1644
   },
   "Bull Flag": {
@@ -119,11 +119,11 @@
    "bad_case_dip": -0.2632
   },
   "QQQ below 50d": {
-   "n": 36,
-   "hit_rate": 0.417,
-   "avg_return": -0.0618,
-   "median_dip": -0.1353,
-   "bad_case_dip": -0.2297
+   "n": 41,
+   "hit_rate": 0.463,
+   "avg_return": -0.0534,
+   "median_dip": -0.1279,
+   "bad_case_dip": -0.1917
   }
  },
  "by_breadth": {
@@ -135,11 +135,11 @@
    "bad_case_dip": -0.1538
   },
   "breadth <= 50%": {
-   "n": 57,
-   "hit_rate": 0.421,
-   "avg_return": -0.079,
-   "median_dip": -0.1576,
-   "bad_case_dip": -0.3088
+   "n": 62,
+   "hit_rate": 0.452,
+   "avg_return": -0.0721,
+   "median_dip": -0.1353,
+   "bad_case_dip": -0.2752
   }
  }
 }
