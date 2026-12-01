@@ -23,9 +23,8 @@
   .scroll { overflow-x: auto; }
   /* The Table scrolls inside its own box (both directions), so the sticky header row and ticker column stay in view */
   .scroll.freeze { max-height: calc(100vh - 24px); overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
-  /* Bullish trend (was "Strong TA", yellow until 1 Dec 2026): golden cross (SMA50 above SMA200) and the last daily close above EMA9 and EMA20.
-     Bright green, kept distinct from the teal --up green that means price up / above an average. */
-  .ta-strong { color: #4ade80 !important; }
+  /* Strong TA: golden cross (SMA50 above SMA200) and the last daily close above EMA9 and EMA20 */
+  .ta-strong { color: #facc15 !important; }
   .ta-slip { color: #fb923c !important; text-decoration: underline dashed; text-underline-offset: 3px; }
   .chip .tdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
   table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; }
@@ -107,8 +106,8 @@
       <option value="below200">Price below SMA200</option>
       <option value="aboveall">Above all 5 averages</option>
       <option value="belowall">Below all 5 averages</option>
-      <option value="strong">Bullish trend (golden cross, above EMA9 &amp; EMA20)</option>
-      <option value="slip">Bullish trend at close, now below EMA9 or EMA20</option>
+      <option value="strong">Strong TA (golden cross, above EMA9 &amp; EMA20)</option>
+      <option value="slip">Strong TA at close, now below EMA9 or EMA20</option>
     </select>
     <select id="cstyle" title="Chart type">
       <option value="own">Charts: my SVG (colour-coded lines, live price)</option>
@@ -140,7 +139,7 @@
   <div class="panel">
     <h2>Table <span class="sub" style="font-weight:400">&mdash; default order is A to Z; click a column to sort (click again to reverse), click a ticker to jump to its chart above</span></h2>
     <div class="scroll freeze"><table id="tbl"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
-    <div class="note" style="margin-top:8px"><span class="ta-strong" style="font-weight:700">Bright green ticker</span> = bullish trend: golden cross (SMA50 above SMA200) and the last completed daily close above both EMA9 and EMA20. It describes the trend as of the last close, not today's move; the Gap column (teal green / red) shows whether the price is up or down today. <span class="ta-slip" style="font-weight:700">Orange, dashed</span> = was strong at the last close but the live price is now below EMA9 or EMA20. The same colours are used in the live quotes and on the charts. Display-only. Tested on BCC3 stocks from 29 Dec 2025 to 25 Nov 2026: over the next 10 days, strong names did on average about $16 per $1,000 better than the rest of the basket, but the typical strong name still lagged the basket, so the gain came from a few big winners. Buying when a name turns strong and selling on the first close below EMA20 won only 32% of the time, and its edge was gone once the 10 best of 973 trades were removed. Read it as &ldquo;which names are in good shape&rdquo;, not as a buy signal.<br>The table scrolls inside its own box, so the header row and the ticker column stay in view while you scroll. Each average cell shows the average in dollars, then how many dollars the price is above (green) or below (red) it. Gap is price minus the last regular close. The Gap column and each average column (EMA9, SMA20, SMA50, SMA100, SMA200) sort by percentage distance from the price (the dollar figure stays in the cell): click once for largest to smallest, click again for smallest to largest.</div>
+    <div class="note" style="margin-top:8px"><span class="ta-strong" style="font-weight:700">Yellow ticker</span> = strong TA: golden cross (SMA50 above SMA200) and the last completed daily close above both EMA9 and EMA20. <span class="ta-slip" style="font-weight:700">Orange, dashed</span> = was strong at the last close but the live price is now below EMA9 or EMA20. The same colours are used in the live quotes and on the charts. Display-only. Tested on BCC3 stocks from 29 Dec 2025 to 25 Nov 2026: over the next 10 days, strong names did on average about $16 per $1,000 better than the rest of the basket, but the typical strong name still lagged the basket, so the gain came from a few big winners. Buying when a name turns strong and selling on the first close below EMA20 won only 32% of the time, and its edge was gone once the 10 best of 973 trades were removed. Read it as &ldquo;which names are in good shape&rdquo;, not as a buy signal.<br>The table scrolls inside its own box, so the header row and the ticker column stay in view while you scroll. Each average cell shows the average in dollars, then how many dollars the price is above (green) or below (red) it. Gap is price minus the last regular close. The Gap column and each average column (EMA9, SMA20, SMA50, SMA100, SMA200) sort by percentage distance from the price (the dollar figure stays in the cell): click once for largest to smallest, click again for smallest to largest.</div>
   </div>
 
   <div class="note">
@@ -160,7 +159,7 @@ const CHART_BARS = 90;
 const ET = 'America/New_York';
 let TA = {};   // sym -> 'strong' | 'slip' | '' (see taState in build)
 const taCls = s => TA[s] === 'strong' ? 'ta-strong' : TA[s] === 'slip' ? 'ta-slip' : '';
-const taTip = s => TA[s] === 'strong' ? 'Bullish trend: golden cross and last close above EMA9 and EMA20 (not today\'s move)' : TA[s] === 'slip' ? 'Bullish trend at the last close, but the live price is now below EMA9 or EMA20' : '';
+const taTip = s => TA[s] === 'strong' ? 'Strong TA: golden cross and last close above EMA9 and EMA20' : TA[s] === 'slip' ? 'Strong TA at the last close, but the live price is now below EMA9 or EMA20' : '';
 const taAttr = s => TA[s] ? ' class="' + taCls(s) + '" title="' + taTip(s) + '"' : '';
 let EXTRA = null, ETFS = [], quotesMounted = false, DATA = null, PM = null, TVSYM = {}, TORD = null, ROWS = [], sortKey = 'sym', sortDir = 1, lastChartSig = '', tvObserver = null;
 
@@ -790,7 +789,7 @@ function build() {
   document.getElementById('asof').textContent = PM ? 'Prices as of ' + PM.asof_et + ' ET' : '';
   const nS = ROWS.filter(r => r.ta === 'strong').length, nL = ROWS.filter(r => r.ta === 'slip').length;
   document.getElementById('legendTop').innerHTML = MAS.map(m => '<span class="chip"><span class="sw" style="background:' + m.col + '"></span>' + m.name + '</span>').join('') +
-    '<span class="chip" title="Golden cross and last close above EMA9 and EMA20"><span class="tdot" style="background:#4ade80"></span><span class="ta-strong">Bullish trend</span>&nbsp;' + nS + '</span>' +
+    '<span class="chip" title="Golden cross and last close above EMA9 and EMA20"><span class="tdot" style="background:#facc15"></span><span class="ta-strong">Strong TA</span>&nbsp;' + nS + '</span>' +
     '<span class="chip" title="Strong at the last close, live price now below EMA9 or EMA20"><span class="tdot" style="background:#fb923c"></span><span class="ta-slip">Slipping</span>&nbsp;' + nL + '</span>';
   render();
 }
