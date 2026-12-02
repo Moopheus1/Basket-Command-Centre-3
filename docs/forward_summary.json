@@ -1,7 +1,7 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-02T08:33:25.751Z",
- "logged_rows": 426,
+ "updated": "2026-12-02T08:40:06.834Z",
+ "logged_rows": 427,
  "logged_days": 47,
  "scored_signals": 104,
  "success_test": "TAKE hit rate >= random + 10 points AND TAKE average return > random (random scored with the same 2.0x target), on >= 20 scored TAKEs",
@@ -23,7 +23,7 @@
  "all_signals": {
   "n": 104,
   "hit_rate": 0.548,
-  "avg_return": -0.0516,
+  "avg_return": -0.0515,
   "median_dip": -0.088,
   "bad_case_dip": -0.2297
  },
@@ -54,7 +54,7 @@
   "FULL": {
    "n": 92,
    "hit_rate": 0.543,
-   "avg_return": -0.0552,
+   "avg_return": -0.0551,
    "median_dip": -0.088,
    "bad_case_dip": -0.2297
   },
@@ -84,7 +84,7 @@
   "Golden Cross": {
    "n": 37,
    "hit_rate": 0.622,
-   "avg_return": -0.0261,
+   "avg_return": -0.026,
    "median_dip": -0.0517,
    "bad_case_dip": -0.1495
   },
@@ -121,7 +121,7 @@
   "QQQ below 50d": {
    "n": 41,
    "hit_rate": 0.463,
-   "avg_return": -0.0534,
+   "avg_return": -0.0533,
    "median_dip": -0.1279,
    "bad_case_dip": -0.1917
   }
@@ -137,7 +137,7 @@
   "breadth <= 50%": {
    "n": 62,
    "hit_rate": 0.452,
-   "avg_return": -0.0721,
+   "avg_return": -0.072,
    "median_dip": -0.1353,
    "bad_case_dip": -0.2752
   }
