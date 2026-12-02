@@ -1,52 +1,52 @@
 {
  "rules_version": "flow-v1-2026-10-01",
- "logged_rows": 3472,
- "logged_sessions": 43,
+ "logged_rows": 3544,
+ "logged_sessions": 44,
  "by_label": {
   "BULLISH": {
    "5d": {
-    "n": 912,
-    "avg_return_pct": -3.73,
-    "avg_vs_basket_pct": -0.28,
-    "right_direction_vs_basket_pct": 47.3
+    "n": 932,
+    "avg_return_pct": -3.43,
+    "avg_vs_basket_pct": -0.35,
+    "right_direction_vs_basket_pct": 47.1
    },
    "10d": {
-    "n": 787,
-    "avg_return_pct": -8.19,
-    "avg_vs_basket_pct": -0.36,
-    "right_direction_vs_basket_pct": 49.8
+    "n": 813,
+    "avg_return_pct": -7.86,
+    "avg_vs_basket_pct": -0.47,
+    "right_direction_vs_basket_pct": 49.0
    }
   },
   "BEARISH": {
    "5d": {
-    "n": 1002,
-    "avg_return_pct": -3.9,
-    "avg_vs_basket_pct": -0.0,
-    "right_direction_vs_basket_pct": 48.4
+    "n": 1028,
+    "avg_return_pct": -3.51,
+    "avg_vs_basket_pct": -0.05,
+    "right_direction_vs_basket_pct": 48.9
    },
    "10d": {
-    "n": 882,
-    "avg_return_pct": -7.86,
-    "avg_vs_basket_pct": 0.21,
+    "n": 910,
+    "avg_return_pct": -7.43,
+    "avg_vs_basket_pct": 0.2,
     "right_direction_vs_basket_pct": 48.2
    }
   },
   "NEUTRAL": {
    "5d": {
-    "n": 1157,
-    "avg_return_pct": -3.07,
-    "avg_vs_basket_pct": -0.08,
-    "right_direction_vs_basket_pct": 50.6
+    "n": 1186,
+    "avg_return_pct": -2.72,
+    "avg_vs_basket_pct": -0.14,
+    "right_direction_vs_basket_pct": 50.3
    },
    "10d": {
-    "n": 1010,
-    "avg_return_pct": -8.53,
-    "avg_vs_basket_pct": -0.51,
-    "right_direction_vs_basket_pct": 49.8
+    "n": 1032,
+    "avg_return_pct": -8.28,
+    "avg_vs_basket_pct": -0.56,
+    "right_direction_vs_basket_pct": 49.2
    }
   }
  },
  "verdict": "FAIL - BULLISH flow did not beat the basket by enough to be worth using",
  "success_test": "BULLISH readings must beat the basket average over 10 sessions by >= 1.0 point on average AND in >= 55% of cases, on >= 40 scored readings. Fixed 1 Oct 2026.",
- "updated": "2026-12-01T21:26:13Z"
+ "updated": "2026-12-02T21:25:43Z"
 }
