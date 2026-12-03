@@ -1,6 +1,6 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-03T23:03:38.544Z",
+ "updated": "2026-12-03T23:13:23.163Z",
  "logged_rows": 440,
  "logged_days": 49,
  "scored_signals": 109,
@@ -84,7 +84,7 @@
   "Golden Cross": {
    "n": 39,
    "hit_rate": 0.59,
-   "avg_return": -0.0405,
+   "avg_return": -0.0406,
    "median_dip": -0.0576,
    "bad_case_dip": -0.1538
   },
