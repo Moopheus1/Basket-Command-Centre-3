@@ -1,24 +1,24 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-03T21:03:44.634Z",
+ "updated": "2026-12-03T21:09:01.025Z",
  "logged_rows": 434,
  "logged_days": 48,
  "scored_signals": 107,
  "success_test": "TAKE hit rate >= random + 10 points AND TAKE average return > random (random scored with the same 2.0x target), on >= 20 scored TAKEs",
  "verdict": "NOT ENOUGH DATA YET — need 20+ scored TAKE signals",
  "random_baseline": {
-  "n": 3240,
+  "n": 3232,
   "hit_rate": 0.422,
-  "avg_return": -0.0972,
-  "median_dip": -0.1879,
-  "bad_case_dip": -0.32
+  "avg_return": -0.0967,
+  "median_dip": -0.1875,
+  "bad_case_dip": -0.3192
  },
  "random_baseline_2x": {
-  "n": 3240,
-  "hit_rate": 0.331,
-  "avg_return": -0.1095,
-  "median_dip": -0.2068,
-  "bad_case_dip": -0.3269
+  "n": 3232,
+  "hit_rate": 0.332,
+  "avg_return": -0.1087,
+  "median_dip": -0.2064,
+  "bad_case_dip": -0.3263
  },
  "all_signals": {
   "n": 107,
