@@ -11,14 +11,14 @@
  "success_test": "Scored triggers must beat random entries on the same dates by >= 0.30R average AND >= 10 points of 1.5xATR hit rate, on >= 20 scored triggers. Fixed 1 Oct 2026.",
  "backtest": "Dec 2025 - Sep 2026: 19 triggers, hit 83.3% vs 64.1% random; +1.46R vs +0.20R; +0.41R without the best two trades.",
  "washout": {
-  "logged": 1228,
-  "scored": 60,
-  "hit_pct": 3.3,
-  "volatile_baseline_pct": 7.1,
-  "baseline_n": 704,
+  "logged": 1265,
+  "scored": 78,
+  "hit_pct": 10.3,
+  "volatile_baseline_pct": 9.9,
+  "baseline_n": 769,
   "success_test": "Washout entries (one per stock per 10 sessions) must reach +20% before -8% at least 5 points more often than any ADR>=5% name on the same dates, on >= 60 scored entries. Fixed 1 Oct 2026.",
-  "verdict": "FAIL - washouts 3.3% vs volatile names 7.1%"
+  "verdict": "FAIL - washouts 10.3% vs volatile names 9.9%"
  },
- "updated": "2026-12-04T14:25:38+00:00",
+ "updated": "2026-12-04T21:40:21+00:00",
  "verdict": "NOT ENOUGH DATA YET - 0/20 scored triggers (each needs 40 sessions after the breakout)"
 }
