@@ -1,6 +1,6 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-04T10:43:31.188Z",
+ "updated": "2026-12-04T10:47:03.097Z",
  "logged_rows": 440,
  "logged_days": 49,
  "scored_signals": 109,
@@ -121,7 +121,7 @@
   "QQQ below 50d": {
    "n": 46,
    "hit_rate": 0.413,
-   "avg_return": -0.0674,
+   "avg_return": -0.0673,
    "median_dip": -0.1353,
    "bad_case_dip": -0.2439
   }
