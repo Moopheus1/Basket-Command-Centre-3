@@ -1,0 +1,27 @@
+{
+  "note": "PREVIEW ONLY - past ~60 days before the forward test started (Yahoo's 15-min window). Not counted toward the 50-trade pass/fail; these days overlap the 6 Dec 2026 backtest.",
+  "period": "2026-09-22 to 2026-12-03",
+  "sessions": 55,
+  "position_usd": 50000,
+  "cost_round_trip": "0.01%",
+  "all_signals": {
+    "label": "all signals (preview)",
+    "trades": 19,
+    "win_rate_pct": 52.6,
+    "avg_net_per_trade": 45.2,
+    "total_net": 858.8,
+    "avg_win": 273.17,
+    "avg_loss": -208.1,
+    "verdict": "preview - not counted"
+  },
+  "strong_first_bar_only": {
+    "label": "strong first bar only (preview)",
+    "trades": 7,
+    "win_rate_pct": 71.4,
+    "avg_net_per_trade": 240.4,
+    "total_net": 1682.82,
+    "avg_win": 356.78,
+    "avg_loss": -50.53,
+    "verdict": "preview - not counted"
+  }
+}
