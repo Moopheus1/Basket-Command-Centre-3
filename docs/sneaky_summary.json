@@ -1,0 +1,29 @@
+{
+  "strategy": "SPY sneaky pivot paper test (display-only)",
+  "start": "2026-12-07",
+  "position_usd": 50000,
+  "cost_round_trip": "0.01%",
+  "pass_rule": "after 50 trades: avg net >= +$10/trade AND avg win > avg loss",
+  "sessions_observed": 0,
+  "last_session": null,
+  "all_signals": {
+    "label": "all signals (main test)",
+    "trades": 0,
+    "win_rate_pct": null,
+    "avg_net_per_trade": null,
+    "total_net": 0,
+    "avg_win": null,
+    "avg_loss": null,
+    "verdict": "in progress (0/50 trades)"
+  },
+  "strong_first_bar_only": {
+    "label": "strong first bar only",
+    "trades": 0,
+    "win_rate_pct": null,
+    "avg_net_per_trade": null,
+    "total_net": 0,
+    "avg_win": null,
+    "avg_loss": null,
+    "verdict": "in progress (0/50 trades)"
+  }
+}

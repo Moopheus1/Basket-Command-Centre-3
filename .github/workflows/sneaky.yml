@@ -1,0 +1,54 @@
+name: Sneaky pivot paper log
+
+# Display-only SPY forward test of The Rumers "sneaky pivot" (approved 6 Dec 2026).
+# Runs after every "Update market data" run; rebuilds docs/sneaky_log.csv + docs/sneaky_summary.json
+# from the last 60 days of SPY 15-min bars and commits only when the result changed (so at most once
+# per completed session). Never touches TAKE, panel files, data.json or the v2 forward log.
+on:
+  workflow_run:
+    workflows: ["Update market data"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sneaky-pivot
+  cancel-in-progress: false
+
+jobs:
+  sneaky:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -q yfinance numpy
+      - name: Rebuild SPY paper log
+        run: python scripts/sneaky_pivot_log.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/snk
+          cp docs/sneaky_log.csv docs/sneaky_summary.json /tmp/snk/
+          pushed=false
+          for i in 1 2 3 4 5; do
+            git fetch origin main -q
+            git reset --hard origin/main -q
+            cp /tmp/snk/* docs/
+            git add docs/sneaky_log.csv docs/sneaky_summary.json
+            # nothing changed (same session already logged): skip the commit
+            if git diff --staged --quiet; then pushed=true; break; fi
+            git commit -q -m "Sneaky pivot paper log [skip ci]"
+            if git push -q; then pushed=true; break; fi
+            echo "Push attempt $i failed, retrying..."; sleep 3
+          done
+          [ "$pushed" = true ] || { echo "::error::Failed to push sneaky pivot files"; exit 1; }
