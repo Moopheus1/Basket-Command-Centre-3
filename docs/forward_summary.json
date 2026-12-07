@@ -1,29 +1,29 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-07T21:13:22.448Z",
- "logged_rows": 450,
- "logged_days": 50,
- "scored_signals": 114,
+ "updated": "2026-12-07T21:23:30.316Z",
+ "logged_rows": 458,
+ "logged_days": 51,
+ "scored_signals": 116,
  "success_test": "TAKE hit rate >= random + 10 points AND TAKE average return > random (random scored with the same 2.0x target), on >= 20 scored TAKEs",
  "verdict": "NOT ENOUGH DATA YET — need 20+ scored TAKE signals",
  "random_baseline": {
-  "n": 3480,
-  "hit_rate": 0.436,
-  "avg_return": -0.0878,
-  "median_dip": -0.1769,
-  "bad_case_dip": -0.3132
+  "n": 3600,
+  "hit_rate": 0.441,
+  "avg_return": -0.0842,
+  "median_dip": -0.1714,
+  "bad_case_dip": -0.3104
  },
  "random_baseline_2x": {
-  "n": 3480,
+  "n": 3600,
   "hit_rate": 0.34,
-  "avg_return": -0.0996,
-  "median_dip": -0.1996,
-  "bad_case_dip": -0.3219
+  "avg_return": -0.0969,
+  "median_dip": -0.1965,
+  "bad_case_dip": -0.3191
  },
  "all_signals": {
-  "n": 114,
-  "hit_rate": 0.535,
-  "avg_return": -0.0529,
+  "n": 116,
+  "hit_rate": 0.534,
+  "avg_return": -0.0515,
   "median_dip": -0.088,
   "bad_case_dip": -0.2435
  },
@@ -36,11 +36,11 @@
  },
  "by_n_panels": {
   "1 panel": {
-   "n": 108,
-   "hit_rate": 0.537,
-   "avg_return": -0.0557,
+   "n": 110,
+   "hit_rate": 0.536,
+   "avg_return": -0.0542,
    "median_dip": -0.0773,
-   "bad_case_dip": -0.2439
+   "bad_case_dip": -0.2632
   },
   "2+ panels": {
    "n": 6,
@@ -52,10 +52,10 @@
  },
  "by_size": {
   "FULL": {
-   "n": 101,
-   "hit_rate": 0.535,
-   "avg_return": -0.0557,
-   "median_dip": -0.088,
+   "n": 102,
+   "hit_rate": 0.539,
+   "avg_return": -0.0546,
+   "median_dip": -0.0725,
    "bad_case_dip": -0.2435
   },
   "IGNORE": {
@@ -66,19 +66,19 @@
    "bad_case_dip": -0.1718
   },
   "HALF": {
-   "n": 7,
-   "hit_rate": 0.571,
-   "avg_return": -0.0408,
+   "n": 8,
+   "hit_rate": 0.5,
+   "avg_return": -0.0354,
    "median_dip": -0.1388,
-   "bad_case_dip": -0.3275
+   "bad_case_dip": -0.2632
   }
  },
  "by_panel": {
   "Weekly Pick": {
-   "n": 37,
-   "hit_rate": 0.514,
-   "avg_return": -0.0765,
-   "median_dip": -0.1718,
+   "n": 38,
+   "hit_rate": 0.526,
+   "avg_return": -0.073,
+   "median_dip": -0.0927,
    "bad_case_dip": -0.3153
   },
   "Golden Cross": {
@@ -89,10 +89,10 @@
    "bad_case_dip": -0.1538
   },
   "RS Leader": {
-   "n": 26,
-   "hit_rate": 0.538,
-   "avg_return": -0.0208,
-   "median_dip": -0.0773,
+   "n": 27,
+   "hit_rate": 0.519,
+   "avg_return": -0.02,
+   "median_dip": -0.1156,
    "bad_case_dip": -0.1644
   },
   "Bull Flag": {
@@ -119,9 +119,9 @@
    "bad_case_dip": -0.2632
   },
   "QQQ below 50d": {
-   "n": 51,
-   "hit_rate": 0.451,
-   "avg_return": -0.0561,
+   "n": 53,
+   "hit_rate": 0.453,
+   "avg_return": -0.0528,
    "median_dip": -0.1279,
    "bad_case_dip": -0.2297
   }
@@ -135,9 +135,9 @@
    "bad_case_dip": -0.1538
   },
   "breadth <= 50%": {
-   "n": 72,
-   "hit_rate": 0.444,
-   "avg_return": -0.0714,
+   "n": 74,
+   "hit_rate": 0.446,
+   "avg_return": -0.0686,
    "median_dip": -0.1353,
    "bad_case_dip": -0.2713
   }
