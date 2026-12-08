@@ -1,52 +1,52 @@
 {
  "rules_version": "flow-v1-2026-10-01",
- "logged_rows": 3785,
- "logged_sessions": 47,
+ "logged_rows": 3863,
+ "logged_sessions": 48,
  "by_label": {
   "BULLISH": {
    "5d": {
-    "n": 998,
-    "avg_return_pct": -2.96,
-    "avg_vs_basket_pct": -0.51,
-    "right_direction_vs_basket_pct": 46.3
+    "n": 1023,
+    "avg_return_pct": -3.03,
+    "avg_vs_basket_pct": -0.52,
+    "right_direction_vs_basket_pct": 46.1
    },
    "10d": {
-    "n": 892,
-    "avg_return_pct": -6.57,
-    "avg_vs_basket_pct": -0.66,
+    "n": 912,
+    "avg_return_pct": -6.4,
+    "avg_vs_basket_pct": -0.68,
     "right_direction_vs_basket_pct": 47.6
    }
   },
   "BEARISH": {
    "5d": {
-    "n": 1110,
-    "avg_return_pct": -2.77,
-    "avg_vs_basket_pct": -0.12,
-    "right_direction_vs_basket_pct": 49.4
+    "n": 1135,
+    "avg_return_pct": -2.8,
+    "avg_vs_basket_pct": -0.09,
+    "right_direction_vs_basket_pct": 49.2
    },
    "10d": {
-    "n": 973,
-    "avg_return_pct": -6.39,
-    "avg_vs_basket_pct": 0.18,
-    "right_direction_vs_basket_pct": 49.3
+    "n": 1002,
+    "avg_return_pct": -6.2,
+    "avg_vs_basket_pct": 0.1,
+    "right_direction_vs_basket_pct": 50.1
    }
   },
   "NEUTRAL": {
    "5d": {
-    "n": 1281,
-    "avg_return_pct": -2.19,
-    "avg_vs_basket_pct": -0.19,
+    "n": 1311,
+    "avg_return_pct": -2.26,
+    "avg_vs_basket_pct": -0.2,
     "right_direction_vs_basket_pct": 50.0
    },
    "10d": {
-    "n": 1125,
-    "avg_return_pct": -7.07,
-    "avg_vs_basket_pct": -0.7,
-    "right_direction_vs_basket_pct": 48.1
+    "n": 1157,
+    "avg_return_pct": -6.86,
+    "avg_vs_basket_pct": -0.74,
+    "right_direction_vs_basket_pct": 47.5
    }
   }
  },
  "verdict": "FAIL - BULLISH flow did not beat the basket by enough to be worth using",
  "success_test": "BULLISH readings must beat the basket average over 10 sessions by >= 1.0 point on average AND in >= 55% of cases, on >= 40 scored readings. Fixed 1 Oct 2026.",
- "updated": "2026-12-07T21:25:48Z"
+ "updated": "2026-12-08T21:25:53Z"
 }
