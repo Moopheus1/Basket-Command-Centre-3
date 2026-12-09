@@ -1,52 +1,52 @@
 {
  "rules_version": "flow-v1-2026-10-01",
- "logged_rows": 3863,
- "logged_sessions": 48,
+ "logged_rows": 3935,
+ "logged_sessions": 49,
  "by_label": {
   "BULLISH": {
    "5d": {
-    "n": 1023,
-    "avg_return_pct": -3.03,
-    "avg_vs_basket_pct": -0.52,
-    "right_direction_vs_basket_pct": 46.1
+    "n": 1050,
+    "avg_return_pct": -3.0,
+    "avg_vs_basket_pct": -0.46,
+    "right_direction_vs_basket_pct": 46.7
    },
    "10d": {
-    "n": 912,
-    "avg_return_pct": -6.4,
-    "avg_vs_basket_pct": -0.68,
-    "right_direction_vs_basket_pct": 47.6
+    "n": 932,
+    "avg_return_pct": -6.1,
+    "avg_vs_basket_pct": -0.71,
+    "right_direction_vs_basket_pct": 47.5
    }
   },
   "BEARISH": {
    "5d": {
-    "n": 1135,
-    "avg_return_pct": -2.8,
-    "avg_vs_basket_pct": -0.09,
-    "right_direction_vs_basket_pct": 49.2
+    "n": 1154,
+    "avg_return_pct": -2.82,
+    "avg_vs_basket_pct": -0.11,
+    "right_direction_vs_basket_pct": 49.0
    },
    "10d": {
-    "n": 1002,
-    "avg_return_pct": -6.2,
-    "avg_vs_basket_pct": 0.1,
-    "right_direction_vs_basket_pct": 50.1
+    "n": 1028,
+    "avg_return_pct": -5.84,
+    "avg_vs_basket_pct": 0.05,
+    "right_direction_vs_basket_pct": 50.4
    }
   },
   "NEUTRAL": {
    "5d": {
-    "n": 1311,
-    "avg_return_pct": -2.26,
-    "avg_vs_basket_pct": -0.2,
-    "right_direction_vs_basket_pct": 50.0
+    "n": 1337,
+    "avg_return_pct": -2.33,
+    "avg_vs_basket_pct": -0.23,
+    "right_direction_vs_basket_pct": 49.8
    },
    "10d": {
-    "n": 1157,
-    "avg_return_pct": -6.86,
-    "avg_vs_basket_pct": -0.74,
-    "right_direction_vs_basket_pct": 47.5
+    "n": 1186,
+    "avg_return_pct": -6.53,
+    "avg_vs_basket_pct": -0.8,
+    "right_direction_vs_basket_pct": 47.2
    }
   }
  },
  "verdict": "FAIL - BULLISH flow did not beat the basket by enough to be worth using",
  "success_test": "BULLISH readings must beat the basket average over 10 sessions by >= 1.0 point on average AND in >= 55% of cases, on >= 40 scored readings. Fixed 1 Oct 2026.",
- "updated": "2026-12-08T21:25:53Z"
+ "updated": "2026-12-09T21:25:49Z"
 }
