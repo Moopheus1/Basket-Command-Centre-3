@@ -1,7 +1,7 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-09T06:00:10.940Z",
- "logged_rows": 465,
+ "updated": "2026-12-09T06:03:46.288Z",
+ "logged_rows": 466,
  "logged_days": 52,
  "scored_signals": 118,
  "success_test": "TAKE hit rate >= random + 10 points AND TAKE average return > random (random scored with the same 2.0x target), on >= 20 scored TAKEs",
@@ -105,7 +105,7 @@
   "Intraday Breakout": {
    "n": 12,
    "hit_rate": 0.417,
-   "avg_return": -0.0819,
+   "avg_return": -0.0818,
    "median_dip": -0.1388,
    "bad_case_dip": -0.2695
   }
@@ -137,7 +137,7 @@
   "breadth <= 50%": {
    "n": 76,
    "hit_rate": 0.434,
-   "avg_return": -0.069,
+   "avg_return": -0.0689,
    "median_dip": -0.1371,
    "bad_case_dip": -0.2713
   }
