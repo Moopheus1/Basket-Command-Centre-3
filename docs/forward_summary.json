@@ -1,6 +1,6 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-10T08:23:15.717Z",
+ "updated": "2026-12-10T08:37:45.854Z",
  "logged_rows": 473,
  "logged_days": 53,
  "scored_signals": 121,
@@ -30,7 +30,7 @@
  "take": {
   "n": 7,
   "hit_rate": 0.429,
-  "avg_return": -0.0348,
+  "avg_return": -0.0349,
   "median_dip": -0.1388,
   "bad_case_dip": -0.1917
  },
@@ -45,7 +45,7 @@
   "2+ panels": {
    "n": 8,
    "hit_rate": 0.375,
-   "avg_return": -0.0343,
+   "avg_return": -0.0344,
    "median_dip": -0.1388,
    "bad_case_dip": -0.1858
   }
@@ -68,7 +68,7 @@
   "HALF": {
    "n": 12,
    "hit_rate": 0.333,
-   "avg_return": -0.0478,
+   "avg_return": -0.0479,
    "median_dip": -0.1858,
    "bad_case_dip": -0.3275
   }
@@ -105,7 +105,7 @@
   "Intraday Breakout": {
    "n": 14,
    "hit_rate": 0.357,
-   "avg_return": -0.0793,
+   "avg_return": -0.0794,
    "median_dip": -0.1858,
    "bad_case_dip": -0.3275
   }
