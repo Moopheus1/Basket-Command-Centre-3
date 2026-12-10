@@ -1,46 +1,46 @@
 {
  "rules_version": "flow-v1-2026-10-01",
- "logged_rows": 3935,
- "logged_sessions": 49,
+ "logged_rows": 4009,
+ "logged_sessions": 50,
  "by_label": {
   "BULLISH": {
    "5d": {
-    "n": 1050,
-    "avg_return_pct": -3.0,
+    "n": 1073,
+    "avg_return_pct": -3.15,
     "avg_vs_basket_pct": -0.46,
-    "right_direction_vs_basket_pct": 46.7
+    "right_direction_vs_basket_pct": 46.6
    },
    "10d": {
-    "n": 932,
-    "avg_return_pct": -6.1,
-    "avg_vs_basket_pct": -0.71,
-    "right_direction_vs_basket_pct": 47.5
+    "n": 952,
+    "avg_return_pct": -5.96,
+    "avg_vs_basket_pct": -0.77,
+    "right_direction_vs_basket_pct": 47.0
    }
   },
   "BEARISH": {
    "5d": {
-    "n": 1154,
-    "avg_return_pct": -2.82,
-    "avg_vs_basket_pct": -0.11,
-    "right_direction_vs_basket_pct": 49.0
+    "n": 1182,
+    "avg_return_pct": -2.96,
+    "avg_vs_basket_pct": -0.08,
+    "right_direction_vs_basket_pct": 48.8
    },
    "10d": {
-    "n": 1028,
-    "avg_return_pct": -5.84,
-    "avg_vs_basket_pct": 0.05,
-    "right_direction_vs_basket_pct": 50.4
+    "n": 1062,
+    "avg_return_pct": -5.62,
+    "avg_vs_basket_pct": -0.06,
+    "right_direction_vs_basket_pct": 50.8
    }
   },
   "NEUTRAL": {
    "5d": {
-    "n": 1337,
-    "avg_return_pct": -2.33,
-    "avg_vs_basket_pct": -0.23,
-    "right_direction_vs_basket_pct": 49.8
+    "n": 1368,
+    "avg_return_pct": -2.47,
+    "avg_vs_basket_pct": -0.2,
+    "right_direction_vs_basket_pct": 49.9
    },
    "10d": {
-    "n": 1186,
-    "avg_return_pct": -6.53,
+    "n": 1211,
+    "avg_return_pct": -6.32,
     "avg_vs_basket_pct": -0.8,
     "right_direction_vs_basket_pct": 47.2
    }
@@ -48,5 +48,5 @@
  },
  "verdict": "FAIL - BULLISH flow did not beat the basket by enough to be worth using",
  "success_test": "BULLISH readings must beat the basket average over 10 sessions by >= 1.0 point on average AND in >= 55% of cases, on >= 40 scored readings. Fixed 1 Oct 2026.",
- "updated": "2026-12-09T21:25:49Z"
+ "updated": "2026-12-10T21:26:02Z"
 }
