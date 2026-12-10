@@ -3051,6 +3051,7 @@ async function loadData() {
         data[sym] = computeMetrics(entry.bars);
         data[sym].cross = computeCrossStatus(entry.bars);
         if (entry.bars.length >= 50) regimeCloses[sym] = entry.bars.slice(-50).map(b => b[4]);   // for the market-trend banner
+        rsiLiveBars[sym] = entry.bars;   // RSI Oversold panel: tracks open trades on today's live bar (display only)
       }
       fund[sym] = { name: entry.name, sector: entry.sector, industry: entry.industry, mcap: entry.mcap, beta: entry.beta,
                     targetMean: entry.targetMean, targetHigh: entry.targetHigh, targetLow: entry.targetLow, numAnalysts: entry.numAnalysts, recKey: entry.recKey || null, recMean: entry.recMean != null ? entry.recMean : null,
@@ -3085,6 +3086,7 @@ const DATA_REFRESH_MS = 10 * 60 * 1000;
 // It changes nothing in TAKE, Weekly Picks or the forward log. It only shows the market state and how
 // the logged signals have done in each state so far.
 const regimeCloses = {};       // sym -> last 50 closes, filled by loadData()
+const rsiLiveBars = {};        // sym -> raw daily bars incl. today's unfinished bar, filled by loadData()
 let regimeFwd = null;          // forward_summary.json, cached
 const REGIME_BENCH = new Set(['SPY', 'QQQ', 'IWM', 'VOO']);
 
@@ -3644,6 +3646,57 @@ function rsiRulesHtml() {
   }
   return h;
 }
+// --- live tracking (display only, 11 Dec 2026). rsi_oversold.py drops today's unfinished bar, so a signal from the last
+// close shows as "ENTRY NEXT OPEN" all session even though it was bought at today's open. These helpers re-run the same
+// rule (next open, +3% target, 10 sessions, no stop) on data.json's bars INCLUDING today's, so the table shows this week's
+// buys up to the latest refresh. Signals themselves still come only from completed closes; nothing here is logged.
+function rsiDay(t) { return new Date(t * 1000).toISOString().slice(0, 10); }
+function rsiEtNow() {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const g = k => (p.find(x => x.type === k) || {}).value;
+  return { date: g('year') + '-' + g('month') + '-' + g('day'), min: (+g('hour') % 24) * 60 + (+g('minute')) };
+}
+function rsiCleanBars(sym) {
+  const b = rsiLiveBars[sym];
+  return b ? b.filter(x => [1, 2, 3, 4].every(k => typeof x[k] === 'number' && x[k] > 0)) : null;
+}
+function rsiIsLiveBar(b, et) { return !!b.length && rsiDay(b[b.length - 1][0]) === et.date && et.min < 16 * 60 + 20; }
+function rsiWilder(c, n) {
+  n = n || 14; const out = new Array(c.length).fill(null);
+  if (c.length <= n) return out;
+  let g = 0, l = 0;
+  for (let i = 1; i <= n; i++) { const d = c[i] - c[i - 1]; if (d > 0) g += d; else l -= d; }
+  let ag = g / n, al = l / n;
+  out[n] = al === 0 ? 100 : 100 - 100 / (1 + ag / al);
+  for (let i = n + 1; i < c.length; i++) { const d = c[i] - c[i - 1]; ag = (ag * (n - 1) + (d > 0 ? d : 0)) / n; al = (al * (n - 1) + (d < 0 ? -d : 0)) / n; out[i] = al === 0 ? 100 : 100 - 100 / (1 + ag / al); }
+  return out;
+}
+function rsiLiveTrack(r, et) {
+  const b = rsiCleanBars(r.sym); if (!b) return r;
+  const i = b.findIndex(x => rsiDay(x[0]) === r.signal); if (i < 0 || i + 1 >= b.length) return r;
+  if (r.status !== 'ENTRY NEXT OPEN' && r.status !== 'OPEN') return Object.assign({}, r, { bought: rsiDay(b[i + 1][0]) });   // finished trades are final in rsi.json
+  const last = b.length - 1, liveIdx = rsiIsLiveBar(b, et) ? last : -1;
+  const entry = b[i + 1][1], tgt = entry * 1.03; let low = entry;
+  const done = (status, exit, j) => Object.assign({}, r, { status, entry: +entry.toFixed(2), tgt: +tgt.toFixed(2), exit: +exit.toFixed(2), days: j - i,
+    bought: rsiDay(b[i + 1][0]), pnl1000: Math.round(1000 * (exit / entry - 1)), mae1000: Math.round(1000 * (low / entry - 1)), live: j === liveIdx });
+  for (let d = 1; d <= 10; d++) {
+    const j = i + d;
+    if (j > last) return done('OPEN', b[last][4], last);
+    low = Math.min(low, b[j][3]);
+    if (b[j][2] >= tgt) return done('TP', j > i + 1 ? Math.max(tgt, b[j][1]) : tgt, j);
+    if (d === 10) return done(j === liveIdx ? 'OPEN' : 'EXP', b[j][4], j);   // day 10 sells at the close, which isn't in yet
+  }
+  return r;
+}
+function rsiIntradayWatch(et) {   // names that would cross below 30 if the market closed at the latest price
+  const out = [];
+  for (const sym of Object.keys(rsiLiveBars)) {
+    const b = rsiCleanBars(sym); if (!b || b.length < 40 || !rsiIsLiveBar(b, et)) continue;
+    const r = rsiWilder(b.map(x => x[4])), k = b.length - 1;
+    if (r[k] != null && r[k - 1] != null && r[k - 1] >= 30 && r[k] < 30) out.push({ sym, px: b[k][4], rsi: r[k], prev: r[k - 1] });
+  }
+  return out.sort((a, b) => a.rsi - b.rsi);
+}
 function renderRSIPanel() {
   const el = document.getElementById('rsiBody'), ru = document.getElementById('rsiRules');
   if (!el) return;
@@ -3665,13 +3718,23 @@ function renderRSIPanel() {
   else h += table(['Ticker', 'Close', 'RSI', 'Sessions below 30', 'Change over 5 sessions', 'Red flags'], rsiData.below.map(r =>
     '<tr><td ' + td + '><strong>' + esc(r.sym) + '</strong></td><td ' + td + '>' + fmtPrice(r.close) + '</td><td ' + td + '><strong>' + r.rsi.toFixed(1) + '</strong></td><td ' + td + '>' + r.days_below + '</td><td ' + td + '>' + (r.drop_5d == null ? '—' : rsiUsd(r.drop_5d, 2) + ' a share') + '</td><td ' + td + '>' + rsiFlags(r) + '</td></tr>'));
   // recent signals
-  const rec = (rsiData.recent || []).filter(r => r.status !== 'ENTRY NEXT OPEN');
-  h += '<div style="font-weight:700;margin:14px 0 4px">How the last 15 sessions&rsquo; signals went (per $1,000)</div>';
+  const et = rsiEtNow();
+  const rec = (rsiData.recent || []).map(r => rsiLiveTrack(r, et)).filter(r => r.status !== 'ENTRY NEXT OPEN');
+  const anyLive = rec.some(r => r.live);
+  // this week's buys (Monday ET onward), so the panel answers "what is it buying this week" at a glance
+  const wk = new Date(et.date + 'T12:00:00Z'); wk.setUTCDate(wk.getUTCDate() - ((wk.getUTCDay() + 6) % 7)); const monday = wk.toISOString().slice(0, 10);
+  const thisWeek = rec.filter(r => (r.bought || '') >= monday).sort((a, b) => (a.bought + a.sym).localeCompare(b.bought + b.sym));
+  const lab0 = { TP: 'target hit', EXP: 'expired', OPEN: 'open' };
+  h += '<div style="margin:14px 0 4px"><strong>Bought this week</strong> (from Mon ' + esc(monday) + '): ' + (thisWeek.length ? thisWeek.map(r => '<strong>' + esc(r.sym) + '</strong> ' + esc(r.bought.slice(5)) + ' at ' + fmtPrice(r.entry) + ' &rarr; ' + (lab0[r.status] || esc(r.status)) + ' ' + rsiUsd(r.pnl1000) + (r.live ? ' <span style="color:#6b7280;font-size:11px">live</span>' : '')).join(' &middot; ') : '<span style="color:#6b7280">none yet</span>') + '</div>';
+  // provisional intraday read: not a signal until the close
+  const iw = rsiIntradayWatch(et);
+  if (iw.length || anyLive) h += '<div style="margin:4px 0;color:#374151"><strong>If today closed now</strong> <span style="color:#6b7280;font-size:11px">(provisional, not a signal; the rule waits for the 4pm close)</span>: ' + (iw.length ? iw.map(x => '<strong>' + esc(x.sym) + '</strong> ' + fmtPrice(x.px) + ' RSI ' + x.prev.toFixed(1) + ' &rarr; ' + x.rsi.toFixed(1)).join(' &middot; ') : '<span style="color:#6b7280">no name would cross below 30</span>') + '</div>';
+  h += '<div style="font-weight:700;margin:14px 0 4px">How the last 15 sessions&rsquo; signals went (per $1,000)' + (anyLive ? ' <span style="font-weight:400;color:#6b7280;font-size:11px">&middot; rows marked live use today&rsquo;s price so far (data as of ' + esc(asofStr || '') + ')</span>' : '') + '</div>';
   if (!rec.length) h += '<div class="empty" style="padding:6px 0;color:#6b7280">No signals yet.</div>';
   else {
     const col = { TP: '#0a9e5c', EXP: '#e5484d', OPEN: '#b45309' }, lab = { TP: 'target hit', EXP: 'expired, sold at close', OPEN: 'still open' };
-    h += table(['Signal day', 'Ticker', 'Bought at', 'Target', 'Result', 'P&amp;L per $1,000', 'Deepest dip'], rec.slice(0, 40).map(r =>
-      '<tr><td ' + td + '>' + esc(r.signal) + '</td><td ' + td + '><strong>' + esc(r.sym) + '</strong></td><td ' + td + '>' + fmtPrice(r.entry) + '</td><td ' + td + '>' + fmtPrice(r.tgt) + '</td><td ' + td + '><span style="color:' + (col[r.status] || '#374151') + ';font-weight:700">' + (lab[r.status] || esc(r.status)) + '</span> <span style="color:#6b7280;font-size:11px">session ' + r.days + '</span></td><td ' + td + '><strong style="color:' + (r.pnl1000 >= 0 ? '#0a9e5c' : '#e5484d') + '">' + rsiUsd(r.pnl1000) + '</strong>' + (r.status === 'OPEN' ? ' <span style="color:#6b7280;font-size:11px">so far</span>' : '') + '</td><td ' + td + '>' + rsiUsd(r.mae1000) + '</td></tr>'));
+    h += table(['Signal day', 'Bought on', 'Ticker', 'Bought at', 'Target', 'Result', 'P&amp;L per $1,000', 'Deepest dip'], rec.slice(0, 40).map(r =>
+      '<tr><td ' + td + '>' + esc(r.signal) + '</td><td ' + td + '>' + esc(r.bought || '—') + (r.live && r.days === 1 ? ' <span style="color:#6b7280;font-size:11px">today</span>' : '') + '</td><td ' + td + '><strong>' + esc(r.sym) + '</strong></td><td ' + td + '>' + fmtPrice(r.entry) + '</td><td ' + td + '>' + fmtPrice(r.tgt) + '</td><td ' + td + '><span style="color:' + (col[r.status] || '#374151') + ';font-weight:700">' + (lab[r.status] || esc(r.status)) + '</span> <span style="color:#6b7280;font-size:11px">session ' + r.days + '</span></td><td ' + td + '><strong style="color:' + (r.pnl1000 >= 0 ? '#0a9e5c' : '#e5484d') + '">' + rsiUsd(r.pnl1000) + '</strong>' + (r.status === 'OPEN' ? ' <span style="color:#6b7280;font-size:11px">so far' + (r.live ? ', live' : '') + '</span>' : (r.live ? ' <span style="color:#6b7280;font-size:11px">today</span>' : '')) + '</td><td ' + td + '>' + rsiUsd(r.mae1000) + '</td></tr>'));
     if (rec.length > 40) h += '<div style="color:#6b7280;font-size:11px;margin-top:4px">Showing 40 of ' + rec.length + '.</div>';
   }
   // forward test
