@@ -4,26 +4,26 @@
   "position_usd": 50000,
   "cost_round_trip": "0.01%",
   "pass_rule": "after 50 trades: avg net >= +$10/trade AND avg win > avg loss",
-  "sessions_observed": 5,
-  "last_session": "2026-12-11",
+  "sessions_observed": 6,
+  "last_session": "2026-12-14",
   "all_signals": {
     "label": "all signals (main test)",
-    "trades": 0,
-    "win_rate_pct": null,
-    "avg_net_per_trade": null,
-    "total_net": 0,
-    "avg_win": null,
+    "trades": 1,
+    "win_rate_pct": 100.0,
+    "avg_net_per_trade": 493.68,
+    "total_net": 493.68,
+    "avg_win": 493.68,
     "avg_loss": null,
-    "verdict": "in progress (0/50 trades)"
+    "verdict": "in progress (1/50 trades)"
   },
   "strong_first_bar_only": {
     "label": "strong first bar only",
-    "trades": 0,
-    "win_rate_pct": null,
-    "avg_net_per_trade": null,
-    "total_net": 0,
-    "avg_win": null,
+    "trades": 1,
+    "win_rate_pct": 100.0,
+    "avg_net_per_trade": 493.68,
+    "total_net": 493.68,
+    "avg_win": 493.68,
     "avg_loss": null,
-    "verdict": "in progress (0/50 trades)"
+    "verdict": "in progress (1/50 trades)"
   }
 }
