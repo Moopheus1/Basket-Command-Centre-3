@@ -1,52 +1,52 @@
 {
  "rules_version": "flow-v1-2026-10-01",
- "logged_rows": 4083,
- "logged_sessions": 51,
+ "logged_rows": 4158,
+ "logged_sessions": 52,
  "by_label": {
   "BULLISH": {
    "5d": {
-    "n": 1124,
-    "avg_return_pct": -3.17,
-    "avg_vs_basket_pct": -0.41,
-    "right_direction_vs_basket_pct": 47.0
+    "n": 1147,
+    "avg_return_pct": -3.2,
+    "avg_vs_basket_pct": -0.4,
+    "right_direction_vs_basket_pct": 46.6
    },
    "10d": {
-    "n": 998,
-    "avg_return_pct": -5.84,
-    "avg_vs_basket_pct": -0.77,
-    "right_direction_vs_basket_pct": 46.8
+    "n": 1023,
+    "avg_return_pct": -5.94,
+    "avg_vs_basket_pct": -0.78,
+    "right_direction_vs_basket_pct": 46.7
    }
   },
   "BEARISH": {
    "5d": {
-    "n": 1234,
-    "avg_return_pct": -3.11,
-    "avg_vs_basket_pct": -0.16,
-    "right_direction_vs_basket_pct": 49.2
+    "n": 1258,
+    "avg_return_pct": -3.15,
+    "avg_vs_basket_pct": -0.17,
+    "right_direction_vs_basket_pct": 49.3
    },
    "10d": {
-    "n": 1110,
-    "avg_return_pct": -5.6,
-    "avg_vs_basket_pct": -0.13,
-    "right_direction_vs_basket_pct": 51.4
+    "n": 1135,
+    "avg_return_pct": -5.65,
+    "avg_vs_basket_pct": -0.09,
+    "right_direction_vs_basket_pct": 51.3
    }
   },
   "NEUTRAL": {
    "5d": {
-    "n": 1424,
-    "avg_return_pct": -2.49,
-    "avg_vs_basket_pct": -0.13,
-    "right_direction_vs_basket_pct": 50.2
+    "n": 1455,
+    "avg_return_pct": -2.54,
+    "avg_vs_basket_pct": -0.14,
+    "right_direction_vs_basket_pct": 49.9
    },
    "10d": {
-    "n": 1281,
-    "avg_return_pct": -6.17,
-    "avg_vs_basket_pct": -0.77,
-    "right_direction_vs_basket_pct": 47.1
+    "n": 1311,
+    "avg_return_pct": -6.26,
+    "avg_vs_basket_pct": -0.78,
+    "right_direction_vs_basket_pct": 46.9
    }
   }
  },
  "verdict": "FAIL - BULLISH flow did not beat the basket by enough to be worth using",
  "success_test": "BULLISH readings must beat the basket average over 10 sessions by >= 1.0 point on average AND in >= 55% of cases, on >= 40 scored readings. Fixed 1 Oct 2026.",
- "updated": "2026-12-14T21:25:42Z"
+ "updated": "2026-12-15T21:25:19Z"
 }
