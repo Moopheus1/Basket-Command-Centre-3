@@ -18,8 +18,9 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "op
 FIELDS = ["date", "ticker", "open_0930", "price_1030", "close", "bars"]
 
 
-def rows_for(ticker, df, now):
-    """df: 60-minute bars with a timezone-aware index and Open/Close columns."""
+def rows_for(ticker, df, now, daily):
+    """df: 60-minute bars (timezone-aware index). daily: {date: official close}; hourly bars miss
+    the last half hour of early-close days, so the close never comes from them."""
     df = df.dropna(subset=["Open", "Close"])
     ny = df.index.tz_convert(ET)
     df = df.assign(d=ny.date, hm=ny.strftime("%H:%M"))
@@ -28,7 +29,7 @@ def rows_for(ticker, df, now):
     for d, g in df.groupby("d"):
         if not FIRST <= d <= LAST:
             continue
-        if g.hm.iloc[0] != "09:30" or len(g) < 2:
+        if g.hm.iloc[0] != "09:30" or len(g) < 2 or d not in daily:
             print("skipped", ticker, d, list(g.hm))
             continue
         if len(g) < 7:   # early close, or Yahoo left bars out: the bars column shows it
@@ -37,7 +38,7 @@ def rows_for(ticker, df, now):
             continue
         out.append({"date": d.isoformat(), "ticker": ticker, "open_0930": round(float(g.Open.iloc[0]), 4),
                     "price_1030": round(float(g.Close.iloc[0]), 4),
-                    "close": round(float(g.Close.iloc[-1]), 4), "bars": len(g)})
+                    "close": round(daily[d], 4), "bars": len(g)})
     return out
 
 
@@ -46,7 +47,9 @@ def main():
     now, rows, missing = datetime.now(ET), [], []
     for t in TICKERS:
         df = yf.Ticker(t).history(period="6mo", interval="60m", auto_adjust=False, prepost=False)
-        got = rows_for(t, df, now) if not df.empty else []
+        dd = yf.Ticker(t).history(period="6mo", interval="1d", auto_adjust=False).dropna(subset=["Close"])
+        daily = {i.date(): float(c) for i, c in dd["Close"].items()}
+        got = rows_for(t, df, now, daily) if not df.empty else []
         rows += got
         if not got:
             missing.append(t)
