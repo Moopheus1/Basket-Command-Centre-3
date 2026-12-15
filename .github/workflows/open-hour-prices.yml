@@ -1,0 +1,45 @@
+name: Open-hour paper test prices
+
+# Display-only. Saves 9:30, 10:30 and closing prices for 20 stocks + QQQ to docs/open_hour_prices.csv.
+on:
+  schedule:
+    - cron: "37 22 * * 1-5"   # after the US close
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: open-hour-prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yfinance
+      - run: python scripts/open_hour_prices.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp docs/open_hour_prices.csv /tmp/ohp.csv
+          pushed=false
+          for i in 1 2 3 4 5; do
+            git fetch origin main -q
+            git reset --hard origin/main -q
+            cp /tmp/ohp.csv docs/open_hour_prices.csv
+            git add docs/open_hour_prices.csv
+            if git diff --staged --quiet; then pushed=true; break; fi
+            git commit -q -m "Open-hour paper test prices [skip ci]"
+            if git push -q; then pushed=true; break; fi
+            sleep 3
+          done
+          [ "$pushed" = true ] || { echo "::error::Failed to push prices"; exit 1; }
