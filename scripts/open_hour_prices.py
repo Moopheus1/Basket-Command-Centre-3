@@ -26,8 +26,13 @@ def rows_for(ticker, df, now):
     df = df[(df.hm >= "09:30") & (df.hm < "16:00")].sort_index()
     out = []
     for d, g in df.groupby("d"):
-        if not FIRST <= d <= LAST or g.hm.iloc[0] != "09:30" or len(g) < 4:
+        if not FIRST <= d <= LAST:
             continue
+        if g.hm.iloc[0] != "09:30" or len(g) < 2:
+            print("skipped", ticker, d, list(g.hm))
+            continue
+        if len(g) < 7:   # early close, or Yahoo left bars out: the bars column shows it
+            print("short day", ticker, d, list(g.hm))
         if d > now.date() or (d == now.date() and (now.hour, now.minute) < (16, 15)):
             continue
         out.append({"date": d.isoformat(), "ticker": ticker, "open_0930": round(float(g.Open.iloc[0]), 4),
