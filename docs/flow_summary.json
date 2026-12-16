@@ -1,52 +1,52 @@
 {
  "rules_version": "flow-v1-2026-10-01",
- "logged_rows": 4158,
- "logged_sessions": 52,
+ "logged_rows": 4230,
+ "logged_sessions": 53,
  "by_label": {
   "BULLISH": {
    "5d": {
-    "n": 1147,
-    "avg_return_pct": -3.2,
-    "avg_vs_basket_pct": -0.4,
+    "n": 1171,
+    "avg_return_pct": -3.18,
+    "avg_vs_basket_pct": -0.37,
     "right_direction_vs_basket_pct": 46.6
    },
    "10d": {
-    "n": 1023,
-    "avg_return_pct": -5.94,
-    "avg_vs_basket_pct": -0.78,
-    "right_direction_vs_basket_pct": 46.7
+    "n": 1050,
+    "avg_return_pct": -5.91,
+    "avg_vs_basket_pct": -0.7,
+    "right_direction_vs_basket_pct": 47.0
    }
   },
   "BEARISH": {
    "5d": {
-    "n": 1258,
-    "avg_return_pct": -3.15,
-    "avg_vs_basket_pct": -0.17,
-    "right_direction_vs_basket_pct": 49.3
+    "n": 1279,
+    "avg_return_pct": -3.13,
+    "avg_vs_basket_pct": -0.14,
+    "right_direction_vs_basket_pct": 49.2
    },
    "10d": {
-    "n": 1135,
-    "avg_return_pct": -5.65,
-    "avg_vs_basket_pct": -0.09,
-    "right_direction_vs_basket_pct": 51.3
+    "n": 1154,
+    "avg_return_pct": -5.68,
+    "avg_vs_basket_pct": -0.11,
+    "right_direction_vs_basket_pct": 51.1
    }
   },
   "NEUTRAL": {
    "5d": {
-    "n": 1455,
-    "avg_return_pct": -2.54,
+    "n": 1482,
+    "avg_return_pct": -2.56,
     "avg_vs_basket_pct": -0.14,
     "right_direction_vs_basket_pct": 49.9
    },
    "10d": {
-    "n": 1311,
-    "avg_return_pct": -6.26,
-    "avg_vs_basket_pct": -0.78,
-    "right_direction_vs_basket_pct": 46.9
+    "n": 1337,
+    "avg_return_pct": -6.31,
+    "avg_vs_basket_pct": -0.79,
+    "right_direction_vs_basket_pct": 47.0
    }
   }
  },
  "verdict": "FAIL - BULLISH flow did not beat the basket by enough to be worth using",
  "success_test": "BULLISH readings must beat the basket average over 10 sessions by >= 1.0 point on average AND in >= 55% of cases, on >= 40 scored readings. Fixed 1 Oct 2026.",
- "updated": "2026-12-15T21:25:19Z"
+ "updated": "2026-12-16T21:27:12Z"
 }
