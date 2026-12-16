@@ -1,8 +1,8 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-16T21:13:19.524Z",
- "logged_rows": 500,
- "logged_days": 57,
+ "updated": "2026-12-16T21:23:35.639Z",
+ "logged_rows": 506,
+ "logged_days": 58,
  "scored_signals": 128,
  "success_test": "TAKE hit rate >= random + 10 points AND TAKE average return > random (random scored with the same 2.0x target), on >= 20 scored TAKEs",
  "verdict": "NOT ENOUGH DATA YET — need 20+ scored TAKE signals",
