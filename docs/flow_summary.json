@@ -1,52 +1,52 @@
 {
  "rules_version": "flow-v1-2026-10-01",
- "logged_rows": 4230,
- "logged_sessions": 53,
+ "logged_rows": 4306,
+ "logged_sessions": 54,
  "by_label": {
   "BULLISH": {
    "5d": {
-    "n": 1171,
-    "avg_return_pct": -3.18,
-    "avg_vs_basket_pct": -0.37,
-    "right_direction_vs_basket_pct": 46.6
+    "n": 1191,
+    "avg_return_pct": -2.93,
+    "avg_vs_basket_pct": -0.28,
+    "right_direction_vs_basket_pct": 47.0
    },
    "10d": {
-    "n": 1050,
-    "avg_return_pct": -5.91,
-    "avg_vs_basket_pct": -0.7,
-    "right_direction_vs_basket_pct": 47.0
+    "n": 1073,
+    "avg_return_pct": -5.85,
+    "avg_vs_basket_pct": -0.69,
+    "right_direction_vs_basket_pct": 46.7
    }
   },
   "BEARISH": {
    "5d": {
-    "n": 1279,
-    "avg_return_pct": -3.13,
-    "avg_vs_basket_pct": -0.14,
-    "right_direction_vs_basket_pct": 49.2
+    "n": 1304,
+    "avg_return_pct": -2.99,
+    "avg_vs_basket_pct": -0.2,
+    "right_direction_vs_basket_pct": 49.5
    },
    "10d": {
-    "n": 1154,
-    "avg_return_pct": -5.68,
-    "avg_vs_basket_pct": -0.11,
+    "n": 1182,
+    "avg_return_pct": -5.6,
+    "avg_vs_basket_pct": -0.08,
     "right_direction_vs_basket_pct": 51.1
    }
   },
   "NEUTRAL": {
    "5d": {
-    "n": 1482,
-    "avg_return_pct": -2.56,
-    "avg_vs_basket_pct": -0.14,
+    "n": 1511,
+    "avg_return_pct": -2.36,
+    "avg_vs_basket_pct": -0.11,
     "right_direction_vs_basket_pct": 49.9
    },
    "10d": {
-    "n": 1337,
-    "avg_return_pct": -6.31,
-    "avg_vs_basket_pct": -0.79,
-    "right_direction_vs_basket_pct": 47.0
+    "n": 1368,
+    "avg_return_pct": -6.19,
+    "avg_vs_basket_pct": -0.73,
+    "right_direction_vs_basket_pct": 47.1
    }
   }
  },
  "verdict": "FAIL - BULLISH flow did not beat the basket by enough to be worth using",
  "success_test": "BULLISH readings must beat the basket average over 10 sessions by >= 1.0 point on average AND in >= 55% of cases, on >= 40 scored readings. Fixed 1 Oct 2026.",
- "updated": "2026-12-16T21:27:12Z"
+ "updated": "2026-12-17T21:25:41Z"
 }
