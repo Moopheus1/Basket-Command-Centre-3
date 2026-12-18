@@ -1,7 +1,7 @@
 {
  "rules_version": "flow-v1-2026-10-01",
- "logged_rows": 4306,
- "logged_sessions": 54,
+ "logged_rows": 4390,
+ "logged_sessions": 55,
  "by_label": {
   "BULLISH": {
    "5d": {
@@ -11,10 +11,10 @@
     "right_direction_vs_basket_pct": 47.0
    },
    "10d": {
-    "n": 1073,
-    "avg_return_pct": -5.85,
-    "avg_vs_basket_pct": -0.69,
-    "right_direction_vs_basket_pct": 46.7
+    "n": 1094,
+    "avg_return_pct": -5.67,
+    "avg_vs_basket_pct": -0.68,
+    "right_direction_vs_basket_pct": 46.4
    }
   },
   "BEARISH": {
@@ -25,10 +25,10 @@
     "right_direction_vs_basket_pct": 49.5
    },
    "10d": {
-    "n": 1182,
-    "avg_return_pct": -5.6,
-    "avg_vs_basket_pct": -0.08,
-    "right_direction_vs_basket_pct": 51.1
+    "n": 1207,
+    "avg_return_pct": -5.5,
+    "avg_vs_basket_pct": -0.18,
+    "right_direction_vs_basket_pct": 51.5
    }
   },
   "NEUTRAL": {
@@ -36,17 +36,17 @@
     "n": 1511,
     "avg_return_pct": -2.36,
     "avg_vs_basket_pct": -0.11,
-    "right_direction_vs_basket_pct": 49.9
+    "right_direction_vs_basket_pct": 50.0
    },
    "10d": {
-    "n": 1368,
-    "avg_return_pct": -6.19,
-    "avg_vs_basket_pct": -0.73,
+    "n": 1402,
+    "avg_return_pct": -5.86,
+    "avg_vs_basket_pct": -0.63,
     "right_direction_vs_basket_pct": 47.1
    }
   }
  },
  "verdict": "FAIL - BULLISH flow did not beat the basket by enough to be worth using",
  "success_test": "BULLISH readings must beat the basket average over 10 sessions by >= 1.0 point on average AND in >= 55% of cases, on >= 40 scored readings. Fixed 1 Oct 2026.",
- "updated": "2026-12-17T21:25:41Z"
+ "updated": "2026-12-18T22:22:34Z"
 }
