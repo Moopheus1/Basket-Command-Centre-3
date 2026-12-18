@@ -1,6 +1,6 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-18T08:40:50.235Z",
+ "updated": "2026-12-18T08:43:27.666Z",
  "logged_rows": 513,
  "logged_days": 59,
  "scored_signals": 131,
@@ -38,7 +38,7 @@
   "1 panel": {
    "n": 123,
    "hit_rate": 0.512,
-   "avg_return": -0.0513,
+   "avg_return": -0.0512,
    "median_dip": -0.0927,
    "bad_case_dip": -0.2435
   },
@@ -91,7 +91,7 @@
   "RS Leader": {
    "n": 33,
    "hit_rate": 0.455,
-   "avg_return": -0.0277,
+   "avg_return": -0.0276,
    "median_dip": -0.1279,
    "bad_case_dip": -0.182
   },
