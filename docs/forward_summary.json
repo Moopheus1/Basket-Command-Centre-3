@@ -1,6 +1,6 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-18T22:20:41.775Z",
+ "updated": "2026-12-19T00:47:53.103Z",
  "logged_rows": 522,
  "logged_days": 60,
  "scored_signals": 135,
@@ -84,7 +84,7 @@
   "Golden Cross": {
    "n": 41,
    "hit_rate": 0.585,
-   "avg_return": -0.0379,
+   "avg_return": -0.038,
    "median_dip": -0.0579,
    "bad_case_dip": -0.1522
   },
@@ -121,7 +121,7 @@
   "QQQ below 50d": {
    "n": 72,
    "hit_rate": 0.444,
-   "avg_return": -0.0429,
+   "avg_return": -0.043,
    "median_dip": -0.128,
    "bad_case_dip": -0.1917
   }
@@ -137,7 +137,7 @@
   "breadth <= 50%": {
    "n": 93,
    "hit_rate": 0.441,
-   "avg_return": -0.0577,
+   "avg_return": -0.0578,
    "median_dip": -0.1371,
    "bad_case_dip": -0.2439
   }
