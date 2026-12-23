@@ -10,10 +10,10 @@
     "label": "all signals (main test)",
     "trades": 3,
     "win_rate_pct": 33.3,
-    "avg_net_per_trade": 43.64,
-    "total_net": 130.92,
+    "avg_net_per_trade": 43.87,
+    "total_net": 131.6,
     "avg_win": 493.68,
-    "avg_loss": -181.38,
+    "avg_loss": -181.04,
     "verdict": "in progress (3/50 trades)"
   },
   "strong_first_bar_only": {
