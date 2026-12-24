@@ -1,52 +1,52 @@
 {
  "rules_version": "flow-v1-2026-10-01",
- "logged_rows": 4610,
- "logged_sessions": 58,
+ "logged_rows": 4674,
+ "logged_sessions": 59,
  "by_label": {
   "BULLISH": {
    "5d": {
-    "n": 1250,
-    "avg_return_pct": -2.41,
+    "n": 1267,
+    "avg_return_pct": -2.38,
     "avg_vs_basket_pct": -0.28,
-    "right_direction_vs_basket_pct": 47.1
+    "right_direction_vs_basket_pct": 47.2
    },
    "10d": {
-    "n": 1171,
-    "avg_return_pct": -4.89,
-    "avg_vs_basket_pct": -0.52,
-    "right_direction_vs_basket_pct": 46.4
+    "n": 1191,
+    "avg_return_pct": -4.64,
+    "avg_vs_basket_pct": -0.47,
+    "right_direction_vs_basket_pct": 46.7
    }
   },
   "BEARISH": {
    "5d": {
-    "n": 1366,
-    "avg_return_pct": -2.56,
-    "avg_vs_basket_pct": -0.27,
-    "right_direction_vs_basket_pct": 50.3
+    "n": 1392,
+    "avg_return_pct": -2.51,
+    "avg_vs_basket_pct": -0.28,
+    "right_direction_vs_basket_pct": 50.1
    },
    "10d": {
-    "n": 1279,
-    "avg_return_pct": -4.95,
-    "avg_vs_basket_pct": -0.17,
-    "right_direction_vs_basket_pct": 51.8
+    "n": 1304,
+    "avg_return_pct": -4.73,
+    "avg_vs_basket_pct": -0.19,
+    "right_direction_vs_basket_pct": 52.1
    }
   },
   "NEUTRAL": {
    "5d": {
-    "n": 1611,
-    "avg_return_pct": -1.6,
-    "avg_vs_basket_pct": -0.06,
-    "right_direction_vs_basket_pct": 49.8
+    "n": 1644,
+    "avg_return_pct": -1.55,
+    "avg_vs_basket_pct": -0.05,
+    "right_direction_vs_basket_pct": 50.0
    },
    "10d": {
-    "n": 1482,
-    "avg_return_pct": -5.33,
-    "avg_vs_basket_pct": -0.6,
-    "right_direction_vs_basket_pct": 46.8
+    "n": 1511,
+    "avg_return_pct": -5.05,
+    "avg_vs_basket_pct": -0.55,
+    "right_direction_vs_basket_pct": 47.2
    }
   }
  },
  "verdict": "FAIL - BULLISH flow did not beat the basket by enough to be worth using",
  "success_test": "BULLISH readings must beat the basket average over 10 sessions by >= 1.0 point on average AND in >= 55% of cases, on >= 40 scored readings. Fixed 1 Oct 2026.",
- "updated": "2026-12-23T21:26:50Z"
+ "updated": "2026-12-24T21:25:35Z"
 }
