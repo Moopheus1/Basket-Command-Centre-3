@@ -1,7 +1,7 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-29T08:43:21.399Z",
- "logged_rows": 582,
+ "updated": "2026-12-29T08:46:08.630Z",
+ "logged_rows": 583,
  "logged_days": 65,
  "scored_signals": 151,
  "success_test": "TAKE hit rate >= random + 10 points AND TAKE average return > random (random scored with the same 2.0x target), on >= 20 scored TAKEs",
