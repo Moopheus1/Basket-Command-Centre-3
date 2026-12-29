@@ -8,22 +8,22 @@
   "last_session": "2026-12-28",
   "all_signals": {
     "label": "all signals (main test)",
-    "trades": 5,
-    "win_rate_pct": 40.0,
-    "avg_net_per_trade": 27.93,
-    "total_net": 139.63,
+    "trades": 4,
+    "win_rate_pct": 50.0,
+    "avg_net_per_trade": 72.91,
+    "total_net": 291.63,
     "avg_win": 327.2,
-    "avg_loss": -171.59,
-    "verdict": "in progress (5/50 trades)"
+    "avg_loss": -181.38,
+    "verdict": "in progress (4/50 trades)"
   },
   "strong_first_bar_only": {
     "label": "strong first bar only",
-    "trades": 4,
-    "win_rate_pct": 50.0,
-    "avg_net_per_trade": 75.58,
-    "total_net": 302.33,
+    "trades": 3,
+    "win_rate_pct": 66.7,
+    "avg_net_per_trade": 151.67,
+    "total_net": 455.01,
     "avg_win": 327.2,
-    "avg_loss": -176.03,
-    "verdict": "in progress (4/50 trades)"
+    "avg_loss": -199.38,
+    "verdict": "in progress (3/50 trades)"
   }
 }
