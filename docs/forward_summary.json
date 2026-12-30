@@ -1,6 +1,6 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-30T08:37:20.480Z",
+ "updated": "2026-12-30T08:40:03.750Z",
  "logged_rows": 593,
  "logged_days": 66,
  "scored_signals": 156,
@@ -38,7 +38,7 @@
   "1 panel": {
    "n": 145,
    "hit_rate": 0.559,
-   "avg_return": -0.0362,
+   "avg_return": -0.0361,
    "median_dip": -0.0681,
    "bad_case_dip": -0.1964
   },
@@ -68,7 +68,7 @@
   "HALF": {
    "n": 16,
    "hit_rate": 0.438,
-   "avg_return": -0.0199,
+   "avg_return": -0.0198,
    "median_dip": -0.1465,
    "bad_case_dip": -0.2632
   }
@@ -91,7 +91,7 @@
   "RS Leader": {
    "n": 52,
    "hit_rate": 0.615,
-   "avg_return": 0.0014,
+   "avg_return": 0.0015,
    "median_dip": -0.0515,
    "bad_case_dip": -0.1391
   },
