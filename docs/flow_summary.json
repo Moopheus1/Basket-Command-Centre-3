@@ -1,52 +1,52 @@
 {
  "rules_version": "flow-v1-2026-10-01",
- "logged_rows": 4818,
- "logged_sessions": 61,
+ "logged_rows": 4889,
+ "logged_sessions": 62,
  "by_label": {
   "BULLISH": {
    "5d": {
-    "n": 1316,
-    "avg_return_pct": -2.35,
-    "avg_vs_basket_pct": -0.24,
-    "right_direction_vs_basket_pct": 47.9
+    "n": 1341,
+    "avg_return_pct": -2.32,
+    "avg_vs_basket_pct": -0.22,
+    "right_direction_vs_basket_pct": 48.1
    },
    "10d": {
-    "n": 1207,
-    "avg_return_pct": -4.43,
-    "avg_vs_basket_pct": -0.42,
-    "right_direction_vs_basket_pct": 46.7
+    "n": 1226,
+    "avg_return_pct": -4.27,
+    "avg_vs_basket_pct": -0.43,
+    "right_direction_vs_basket_pct": 46.6
    }
   },
   "BEARISH": {
    "5d": {
-    "n": 1444,
-    "avg_return_pct": -2.49,
-    "avg_vs_basket_pct": -0.25,
-    "right_direction_vs_basket_pct": 49.7
+    "n": 1461,
+    "avg_return_pct": -2.46,
+    "avg_vs_basket_pct": -0.23,
+    "right_direction_vs_basket_pct": 49.6
    },
    "10d": {
-    "n": 1322,
-    "avg_return_pct": -4.61,
-    "avg_vs_basket_pct": -0.24,
-    "right_direction_vs_basket_pct": 52.5
+    "n": 1343,
+    "avg_return_pct": -4.42,
+    "avg_vs_basket_pct": -0.23,
+    "right_direction_vs_basket_pct": 52.6
    }
   },
   "NEUTRAL": {
    "5d": {
-    "n": 1705,
+    "n": 1737,
     "avg_return_pct": -1.57,
-    "avg_vs_basket_pct": -0.03,
+    "avg_vs_basket_pct": -0.04,
     "right_direction_vs_basket_pct": 50.4
    },
    "10d": {
-    "n": 1551,
-    "avg_return_pct": -4.67,
-    "avg_vs_basket_pct": -0.49,
-    "right_direction_vs_basket_pct": 47.3
+    "n": 1586,
+    "avg_return_pct": -4.38,
+    "avg_vs_basket_pct": -0.45,
+    "right_direction_vs_basket_pct": 47.4
    }
   }
  },
  "verdict": "FAIL - BULLISH flow did not beat the basket by enough to be worth using",
  "success_test": "BULLISH readings must beat the basket average over 10 sessions by >= 1.0 point on average AND in >= 55% of cases, on >= 40 scored readings. Fixed 1 Oct 2026.",
- "updated": "2026-12-29T21:25:34Z"
+ "updated": "2026-12-30T21:25:24Z"
 }
