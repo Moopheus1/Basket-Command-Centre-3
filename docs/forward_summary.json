@@ -1,6 +1,6 @@
 {
  "rules_version": "v2-2026-09-27",
- "updated": "2026-12-31T08:40:08.617Z",
+ "updated": "2026-12-31T08:43:26.887Z",
  "logged_rows": 604,
  "logged_days": 67,
  "scored_signals": 159,
@@ -68,7 +68,7 @@
   "HALF": {
    "n": 18,
    "hit_rate": 0.444,
-   "avg_return": -0.0101,
+   "avg_return": -0.0102,
    "median_dip": -0.1388,
    "bad_case_dip": -0.2632
   }
