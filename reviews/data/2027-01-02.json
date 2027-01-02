@@ -1,0 +1,665 @@
+{
+ "run_date": "2027-01-02",
+ "rules_version": "v2-2026-09-27",
+ "mixed_versions": false,
+ "last_complete_session": "2026-12-31",
+ "last_logged_session": "2026-12-31",
+ "logged_rows": 618,
+ "logged_days": 68,
+ "deduped_signals": 233,
+ "basket_size": 120,
+ "gate_rule": {
+  "horizon": 20,
+  "min_signals": 60,
+  "min_weeks": 12
+ },
+ "gate": {
+  "All signals": {
+   "signals": 159,
+   "weeks": 11,
+   "open": false
+  },
+  "TAKE": {
+   "signals": 19,
+   "weeks": 9,
+   "open": false
+  },
+  "2+ panels": {
+   "signals": 21,
+   "weeks": 9,
+   "open": false
+  },
+  "1 panel": {
+   "signals": 156,
+   "weeks": 11,
+   "open": false
+  },
+  "Panel: Bull Flag": {
+   "signals": 15,
+   "weeks": 8,
+   "open": false
+  },
+  "Panel: Golden Cross": {
+   "signals": 46,
+   "weeks": 10,
+   "open": false
+  },
+  "Panel: Intraday Breakout": {
+   "signals": 23,
+   "weeks": 7,
+   "open": false
+  },
+  "Panel: RS Leader": {
+   "signals": 62,
+   "weeks": 9,
+   "open": false
+  },
+  "Panel: Weekly Pick": {
+   "signals": 57,
+   "weeks": 11,
+   "open": false
+  },
+  "Size: FULL": {
+   "signals": 143,
+   "weeks": 11,
+   "open": false
+  },
+  "Size: HALF": {
+   "signals": 22,
+   "weeks": 9,
+   "open": false
+  },
+  "Size: IGNORE": {
+   "signals": 15,
+   "weeks": 9,
+   "open": false
+  },
+  "QQQ above 50-day": {
+   "signals": 69,
+   "weeks": 5,
+   "open": false
+  },
+  "QQQ below 50-day": {
+   "signals": 99,
+   "weeks": 8,
+   "open": false
+  }
+ },
+ "any_gate_open": false,
+ "official_test": {
+  "success_test": "TAKE hit rate >= random + 10 points AND TAKE average return > random (random scored with the same 2.0x target), on >= 20 scored TAKEs",
+  "verdict": "NOT ENOUGH DATA YET — need 20+ scored TAKE signals",
+  "scored_signals": 159,
+  "take_scored": 11
+ },
+ "take_pace": {
+  "take_lost_to_official_dedupe": [
+   "2026-09-30 PFE",
+   "2026-10-06 ZS",
+   "2026-10-19 MRNA",
+   "2026-10-20 ADBE",
+   "2026-10-30 BUG",
+   "2026-11-02 MRNA",
+   "2026-11-09 BB",
+   "2026-11-12 SPOT",
+   "2026-11-19 SPOT",
+   "2026-11-24 TSLA",
+   "2026-12-01 BB",
+   "2026-12-22 HACK",
+   "2026-12-23 TSLA",
+   "2026-12-31 BEP"
+  ],
+  "take_logged": 27,
+  "logged_days": 68,
+  "per_session": 0.397,
+  "sessions_until_20_scored": 3
+ },
+ "table": {
+  "All signals": {
+   "5": {
+    "n": 214,
+    "dates": 56,
+    "weeks": 14,
+    "avg_return": -0.0083,
+    "avg_basket": -0.0139,
+    "avg_excess": 0.0056,
+    "median_excess": 0.0004,
+    "beat_basket_rate": 0.509,
+    "date_avg_excess": 0.001,
+    "t_by_date": 0.12
+   },
+   "10": {
+    "n": 187,
+    "dates": 51,
+    "weeks": 13,
+    "avg_return": -0.0191,
+    "avg_basket": -0.0375,
+    "avg_excess": 0.0185,
+    "median_excess": 0.0148,
+    "beat_basket_rate": 0.545,
+    "date_avg_excess": 0.0065,
+    "t_by_date": 0.5
+   },
+   "20": {
+    "n": 159,
+    "dates": 41,
+    "weeks": 11,
+    "avg_return": -0.0393,
+    "avg_basket": -0.0836,
+    "avg_excess": 0.0443,
+    "median_excess": 0.0446,
+    "beat_basket_rate": 0.61,
+    "date_avg_excess": 0.0226,
+    "t_by_date": 1.13
+   },
+   "logged": 233
+  },
+  "TAKE": {
+   "5": {
+    "n": 25,
+    "dates": 21,
+    "weeks": 10,
+    "avg_return": 0.0051,
+    "avg_basket": -0.0172,
+    "avg_excess": 0.0223,
+    "median_excess": 0.0168,
+    "beat_basket_rate": 0.68,
+    "date_avg_excess": 0.0246,
+    "t_by_date": 1.44
+   },
+   "10": {
+    "n": 20,
+    "dates": 18,
+    "weeks": 9,
+    "avg_return": -0.0231,
+    "avg_basket": -0.0538,
+    "avg_excess": 0.0307,
+    "median_excess": 0.0362,
+    "beat_basket_rate": 0.65,
+    "date_avg_excess": 0.0372,
+    "t_by_date": 1.57
+   },
+   "20": {
+    "n": 19,
+    "dates": 17,
+    "weeks": 9,
+    "avg_return": 0.0291,
+    "avg_basket": -0.0602,
+    "avg_excess": 0.0894,
+    "median_excess": 0.1011,
+    "beat_basket_rate": 0.789,
+    "date_avg_excess": 0.0881,
+    "t_by_date": 2.69
+   },
+   "logged": 27
+  },
+  "2+ panels": {
+   "5": {
+    "n": 27,
+    "dates": 21,
+    "weeks": 10,
+    "avg_return": -0.0039,
+    "avg_basket": -0.0201,
+    "avg_excess": 0.0162,
+    "median_excess": 0.0168,
+    "beat_basket_rate": 0.63,
+    "date_avg_excess": 0.0264,
+    "t_by_date": 1.48
+   },
+   "10": {
+    "n": 22,
+    "dates": 18,
+    "weeks": 9,
+    "avg_return": -0.0316,
+    "avg_basket": -0.052,
+    "avg_excess": 0.0204,
+    "median_excess": 0.0238,
+    "beat_basket_rate": 0.636,
+    "date_avg_excess": 0.0379,
+    "t_by_date": 1.54
+   },
+   "20": {
+    "n": 21,
+    "dates": 17,
+    "weeks": 9,
+    "avg_return": 0.02,
+    "avg_basket": -0.0619,
+    "avg_excess": 0.0819,
+    "median_excess": 0.0811,
+    "beat_basket_rate": 0.81,
+    "date_avg_excess": 0.0879,
+    "t_by_date": 2.67
+   },
+   "logged": 29
+  },
+  "1 panel": {
+   "5": {
+    "n": 207,
+    "dates": 56,
+    "weeks": 14,
+    "avg_return": -0.0093,
+    "avg_basket": -0.0146,
+    "avg_excess": 0.0053,
+    "median_excess": 0.0001,
+    "beat_basket_rate": 0.502,
+    "date_avg_excess": 0,
+    "t_by_date": 0
+   },
+   "10": {
+    "n": 183,
+    "dates": 51,
+    "weeks": 13,
+    "avg_return": -0.0187,
+    "avg_basket": -0.038,
+    "avg_excess": 0.0193,
+    "median_excess": 0.0195,
+    "beat_basket_rate": 0.568,
+    "date_avg_excess": 0.0091,
+    "t_by_date": 0.69
+   },
+   "20": {
+    "n": 156,
+    "dates": 42,
+    "weeks": 11,
+    "avg_return": -0.041,
+    "avg_basket": -0.0833,
+    "avg_excess": 0.0422,
+    "median_excess": 0.0323,
+    "beat_basket_rate": 0.59,
+    "date_avg_excess": 0.0249,
+    "t_by_date": 1.26
+   },
+   "logged": 225
+  },
+  "Panel: Bull Flag": {
+   "5": {
+    "n": 18,
+    "dates": 14,
+    "weeks": 9,
+    "avg_return": -0.0146,
+    "avg_basket": -0.0335,
+    "avg_excess": 0.019,
+    "median_excess": 0.0086,
+    "beat_basket_rate": 0.556,
+    "date_avg_excess": 0.0162,
+    "t_by_date": 0.95
+   },
+   "10": {
+    "n": 15,
+    "dates": 12,
+    "weeks": 8,
+    "avg_return": -0.0531,
+    "avg_basket": -0.0569,
+    "avg_excess": 0.0038,
+    "median_excess": 0.0108,
+    "beat_basket_rate": 0.533,
+    "date_avg_excess": 0.0099,
+    "t_by_date": 0.38
+   },
+   "20": {
+    "n": 15,
+    "dates": 12,
+    "weeks": 8,
+    "avg_return": -0.0445,
+    "avg_basket": -0.1052,
+    "avg_excess": 0.0607,
+    "median_excess": 0.0635,
+    "beat_basket_rate": 0.667,
+    "date_avg_excess": 0.0645,
+    "t_by_date": 1.82
+   },
+   "logged": 18
+  },
+  "Panel: Golden Cross": {
+   "5": {
+    "n": 60,
+    "dates": 38,
+    "weeks": 13,
+    "avg_return": 0.0004,
+    "avg_basket": -0.014,
+    "avg_excess": 0.0144,
+    "median_excess": 0.0094,
+    "beat_basket_rate": 0.567,
+    "date_avg_excess": 0.0035,
+    "t_by_date": 0.31
+   },
+   "10": {
+    "n": 54,
+    "dates": 33,
+    "weeks": 12,
+    "avg_return": -0.0074,
+    "avg_basket": -0.044,
+    "avg_excess": 0.0366,
+    "median_excess": 0.0323,
+    "beat_basket_rate": 0.574,
+    "date_avg_excess": 0,
+    "t_by_date": 0
+   },
+   "20": {
+    "n": 46,
+    "dates": 26,
+    "weeks": 10,
+    "avg_return": -0.0543,
+    "avg_basket": -0.1141,
+    "avg_excess": 0.0598,
+    "median_excess": 0.0446,
+    "beat_basket_rate": 0.652,
+    "date_avg_excess": -0.0186,
+    "t_by_date": -0.59
+   },
+   "logged": 68
+  },
+  "Panel: Intraday Breakout": {
+   "5": {
+    "n": 32,
+    "dates": 18,
+    "weeks": 10,
+    "avg_return": -0.0276,
+    "avg_basket": -0.0249,
+    "avg_excess": -0.0026,
+    "median_excess": -0.015,
+    "beat_basket_rate": 0.469,
+    "date_avg_excess": 0.0026,
+    "t_by_date": 0.13
+   },
+   "10": {
+    "n": 24,
+    "dates": 15,
+    "weeks": 8,
+    "avg_return": -0.077,
+    "avg_basket": -0.0842,
+    "avg_excess": 0.0071,
+    "median_excess": 0.0194,
+    "beat_basket_rate": 0.625,
+    "date_avg_excess": 0.0114,
+    "t_by_date": 0.56
+   },
+   "20": {
+    "n": 23,
+    "dates": 14,
+    "weeks": 7,
+    "avg_return": -0.0535,
+    "avg_basket": -0.1038,
+    "avg_excess": 0.0503,
+    "median_excess": 0.0134,
+    "beat_basket_rate": 0.522,
+    "date_avg_excess": 0.0516,
+    "t_by_date": 1.97
+   },
+   "logged": 34
+  },
+  "Panel: RS Leader": {
+   "5": {
+    "n": 86,
+    "dates": 37,
+    "weeks": 12,
+    "avg_return": 0.0001,
+    "avg_basket": 0.0114,
+    "avg_excess": -0.0113,
+    "median_excess": -0.0051,
+    "beat_basket_rate": 0.442,
+    "date_avg_excess": -0.0172,
+    "t_by_date": -2.11
+   },
+   "10": {
+    "n": 80,
+    "dates": 34,
+    "weeks": 11,
+    "avg_return": -0.0013,
+    "avg_basket": -0.0112,
+    "avg_excess": 0.0099,
+    "median_excess": 0.0139,
+    "beat_basket_rate": 0.575,
+    "date_avg_excess": -0.003,
+    "t_by_date": -0.23
+   },
+   "20": {
+    "n": 62,
+    "dates": 24,
+    "weeks": 9,
+    "avg_return": 0.0123,
+    "avg_basket": -0.0197,
+    "avg_excess": 0.0319,
+    "median_excess": 0.0201,
+    "beat_basket_rate": 0.581,
+    "date_avg_excess": 0.025,
+    "t_by_date": 1.4
+   },
+   "logged": 94
+  },
+  "Panel: Weekly Pick": {
+   "5": {
+    "n": 75,
+    "dates": 40,
+    "weeks": 14,
+    "avg_return": -0.0127,
+    "avg_basket": -0.0284,
+    "avg_excess": 0.0158,
+    "median_excess": 0.0025,
+    "beat_basket_rate": 0.547,
+    "date_avg_excess": 0.011,
+    "t_by_date": 0.94
+   },
+   "10": {
+    "n": 61,
+    "dates": 36,
+    "weeks": 12,
+    "avg_return": -0.0314,
+    "avg_basket": -0.0626,
+    "avg_excess": 0.0312,
+    "median_excess": 0.036,
+    "beat_basket_rate": 0.607,
+    "date_avg_excess": 0.0333,
+    "t_by_date": 1.77
+   },
+   "20": {
+    "n": 57,
+    "dates": 33,
+    "weeks": 11,
+    "avg_return": -0.051,
+    "avg_basket": -0.109,
+    "avg_excess": 0.058,
+    "median_excess": 0.0696,
+    "beat_basket_rate": 0.702,
+    "date_avg_excess": 0.0695,
+    "t_by_date": 2.97
+   },
+   "logged": 77
+  },
+  "Size: FULL": {
+   "5": {
+    "n": 189,
+    "dates": 59,
+    "weeks": 14,
+    "avg_return": -0.0046,
+    "avg_basket": -0.011,
+    "avg_excess": 0.0064,
+    "median_excess": 0.0028,
+    "beat_basket_rate": 0.524,
+    "date_avg_excess": 0.0002,
+    "t_by_date": 0.03
+   },
+   "10": {
+    "n": 165,
+    "dates": 54,
+    "weeks": 13,
+    "avg_return": -0.0168,
+    "avg_basket": -0.0356,
+    "avg_excess": 0.0189,
+    "median_excess": 0.0155,
+    "beat_basket_rate": 0.545,
+    "date_avg_excess": 0.0041,
+    "t_by_date": 0.32
+   },
+   "20": {
+    "n": 143,
+    "dates": 44,
+    "weeks": 11,
+    "avg_return": -0.0407,
+    "avg_basket": -0.0817,
+    "avg_excess": 0.041,
+    "median_excess": 0.0404,
+    "beat_basket_rate": 0.594,
+    "date_avg_excess": 0.0193,
+    "t_by_date": 0.98
+   },
+   "logged": 205
+  },
+  "Size: HALF": {
+   "5": {
+    "n": 34,
+    "dates": 21,
+    "weeks": 12,
+    "avg_return": -0.0382,
+    "avg_basket": -0.0343,
+    "avg_excess": -0.0038,
+    "median_excess": -0.0112,
+    "beat_basket_rate": 0.412,
+    "date_avg_excess": -0.007,
+    "t_by_date": -0.39
+   },
+   "10": {
+    "n": 28,
+    "dates": 19,
+    "weeks": 10,
+    "avg_return": -0.0517,
+    "avg_basket": -0.0554,
+    "avg_excess": 0.0038,
+    "median_excess": 0.004,
+    "beat_basket_rate": 0.536,
+    "date_avg_excess": -0.0022,
+    "t_by_date": -0.1
+   },
+   "20": {
+    "n": 22,
+    "dates": 15,
+    "weeks": 9,
+    "avg_return": -0.0167,
+    "avg_basket": -0.0816,
+    "avg_excess": 0.0649,
+    "median_excess": 0.0464,
+    "beat_basket_rate": 0.682,
+    "date_avg_excess": 0.0489,
+    "t_by_date": 1.79
+   },
+   "logged": 37
+  },
+  "Size: IGNORE": {
+   "5": {
+    "n": 18,
+    "dates": 17,
+    "weeks": 11,
+    "avg_return": 0.0071,
+    "avg_basket": -0.0036,
+    "avg_excess": 0.0107,
+    "median_excess": 0.0093,
+    "beat_basket_rate": 0.556,
+    "date_avg_excess": 0.0134,
+    "t_by_date": 0.83
+   },
+   "10": {
+    "n": 18,
+    "dates": 17,
+    "weeks": 11,
+    "avg_return": 0.0097,
+    "avg_basket": -0.0284,
+    "avg_excess": 0.038,
+    "median_excess": 0.0154,
+    "beat_basket_rate": 0.556,
+    "date_avg_excess": 0.0424,
+    "t_by_date": 1.61
+   },
+   "20": {
+    "n": 15,
+    "dates": 14,
+    "weeks": 9,
+    "avg_return": -0.01,
+    "avg_basket": -0.0978,
+    "avg_excess": 0.0877,
+    "median_excess": 0.07,
+    "beat_basket_rate": 0.733,
+    "date_avg_excess": 0.089,
+    "t_by_date": 2.02
+   },
+   "logged": 18
+  },
+  "QQQ above 50-day": {
+   "5": {
+    "n": 91,
+    "dates": 17,
+    "weeks": 6,
+    "avg_return": -0.0067,
+    "avg_basket": -0.0317,
+    "avg_excess": 0.025,
+    "median_excess": 0.009,
+    "beat_basket_rate": 0.615,
+    "date_avg_excess": 0.0337,
+    "t_by_date": 2.07
+   },
+   "10": {
+    "n": 69,
+    "dates": 15,
+    "weeks": 5,
+    "avg_return": -0.0245,
+    "avg_basket": -0.0661,
+    "avg_excess": 0.0416,
+    "median_excess": 0.0374,
+    "beat_basket_rate": 0.623,
+    "date_avg_excess": 0.0335,
+    "t_by_date": 1.1
+   },
+   "20": {
+    "n": 69,
+    "dates": 15,
+    "weeks": 5,
+    "avg_return": -0.0762,
+    "avg_basket": -0.1509,
+    "avg_excess": 0.0747,
+    "median_excess": 0.0655,
+    "beat_basket_rate": 0.667,
+    "date_avg_excess": 0.0578,
+    "t_by_date": 1.42
+   },
+   "logged": 100
+  },
+  "QQQ below 50-day": {
+   "5": {
+    "n": 143,
+    "dates": 39,
+    "weeks": 11,
+    "avg_return": -0.0081,
+    "avg_basket": -0.0079,
+    "avg_excess": -0.0002,
+    "median_excess": -0.0015,
+    "beat_basket_rate": 0.476,
+    "date_avg_excess": -0.0105,
+    "t_by_date": -1.28
+   },
+   "10": {
+    "n": 127,
+    "dates": 36,
+    "weeks": 10,
+    "avg_return": -0.0164,
+    "avg_basket": -0.0226,
+    "avg_excess": 0.0061,
+    "median_excess": -0.0012,
+    "beat_basket_rate": 0.496,
+    "date_avg_excess": -0.0032,
+    "t_by_date": -0.3
+   },
+   "20": {
+    "n": 99,
+    "dates": 26,
+    "weeks": 8,
+    "avg_return": -0.0184,
+    "avg_basket": -0.0472,
+    "avg_excess": 0.0288,
+    "median_excess": 0.0317,
+    "beat_basket_rate": 0.596,
+    "date_avg_excess": 0.0095,
+    "t_by_date": 0.61
+   },
+   "logged": 159
+  }
+ }
+}
